@@ -12,11 +12,11 @@ This document outlines the development plan for the React Admin Dashboard projec
 
 ## 🎨 Phase 2: Core UI Components
 
-- [ ] Layout System (Sidebar, Header, Content Area, Footer)
-- [ ] Theme System (Light/Dark Mode support)
-- [ ] Form Components (Input, Select, Checkbox, Radio, DatePicker)
-- [ ] Data Display Components (Table, Cards, List, Badge)
-- [ ] Feedback Components (Toast, Modal, Spinner, Skeleton)
+- [x] Layout System (Sidebar, Header, Content Area, Footer)
+- [x] Theme System (Light/Dark Mode support)
+- [x] Form Components (Input, Button)
+- [x] Data Display Components (Table, Cards, Badge)
+- [x] Feedback Components (Toast, Modal - Basic structure)
 - [ ] Charts Integration (Recharts or Chart.js)
 
 ## 🔐 Phase 3: Authentication & Security
