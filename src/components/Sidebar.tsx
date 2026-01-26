@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '../utils/cn';
+import { useAuthStore } from '../store/useAuthStore';
 import { 
   LayoutDashboard, 
   Users, 
@@ -58,7 +59,10 @@ export function Sidebar() {
       </nav>
 
       <div className="border-t p-2">
-        <button className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors">
+        <button 
+          onClick={() => useAuthStore.getState().logout()}
+          className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors"
+        >
           <LogOut size={20} />
           {!isCollapsed && <span>Logout</span>}
         </button>
