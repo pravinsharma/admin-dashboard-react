@@ -1,73 +1,82 @@
-# React + TypeScript + Vite
+# Modern React Admin Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A feature-rich, high-performance admin dashboard built with **React 19**, **Vite**, and **Tailwind CSS v4**. This project showcases a modern component-driven architecture with a focus on performance, accessibility, and user experience.
 
-Currently, two official plugins are available:
+## 🚀 Key Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **🔐 Authentication**: Secure login/register flow with role-based access control and persistent sessions (Zustand + LocalStorage).
+- **📊 Interactive Dashboard**: Real-time analytics and metrics visualization using Recharts.
+- **🖱️ Drag & Drop Customization**: Fully customizable dashboard layout. Rearrange widgets to suit your needs.
+- **🏗️ Advanced Data Grid**: Robust tables for User and Product management featuring:
+  - Client-side sorting and global filtering.
+  - CSV Data Export.
+  - Efficient Pagination.
+- **📅 Calendar Integration**: Integrated scheduling and event management system.
+- **🌍 Multi-language Support (i18n)**: Instant language switching between English and Spanish.
+- **🌓 Theme Support**: Seamless Light and Dark mode transition.
+- **⚡ Optimized Performance**: Route-based code splitting and lazy loading with custom skeleton placeholders.
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Core**: [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Vite 7](https://vite.dev/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **State Management**: [Zustand](https://github.com/pmndrs/zustand)
+- **Routing**: [React Router 7](https://reactrouter.com/)
+- **Data Fetching**: [TanStack Query v5](https://tanstack.com/query)
+- **Form/UI Logic**: [Radix UI](https://www.radix-ui.com/), [Lucide React](https://lucide.dev/)
+- **Data Visualization**: [Recharts](https://recharts.org/)
+- **Tables**: [TanStack Table v8](https://tanstack.com/table)
+- **Internationalization**: [i18next](https://www.i18next.com/)
 
-## Expanding the ESLint configuration
+## 🧪 Testing & Quality
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Unit/Integration Testing**: [Vitest](https://vitest.dev/)
+- **E2E Testing**: [Playwright](https://playwright.dev/)
+- **Documentation**: [Storybook](https://storybook.js.org/) (Interactive component sandbox)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🏁 Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Prerequisites
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js (Latest LTS version recommended)
+- npm or pnpm
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <repository-url>
+
+# Install dependencies
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Development Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command                   | Description                                                   |
+| :------------------------ | :------------------------------------------------------------ |
+| `npm run dev`             | Starts the development server at `http://localhost:5173`      |
+| `npm run build`           | Generates an optimized production build in the `dist/` folder |
+| `npm run preview`         | Previews the production build locally                         |
+| `npm test`                | Runs unit and integration tests via Vitest                    |
+| `npm run test:e2e`        | Executes Playwright end-to-end tests                          |
+| `npm run storybook`       | Launches the interactive Storybook documentation              |
+| `npm run build-storybook` | Builds the static Storybook site                              |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📁 Project Structure
+
+```text
+src/
+├── components/     # Atomic UI components and feature-specific components
+├── e2e/           # Playwright E2E test files
+├── i18n/           # Translation files and i18next configuration
+├── layouts/        # Page layouts (Main, Auth)
+├── pages/          # Individual page views
+├── store/          # Zustand global state stores
+├── utils/          # Helper functions and utilities
+└── main.tsx        # Application entry point
 ```
+
+## 📄 License
+
+This project is open-source and available under the MIT License.

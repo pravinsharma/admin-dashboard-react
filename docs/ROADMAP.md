@@ -41,7 +41,7 @@ This document outlines the development plan for the React Admin Dashboard projec
 - [x] Code Splitting & Lazy Loading (Implemented for all pages)
 - [ ] Performance monitoring and optimization
 - [x] Unit & Integration testing (Vitest + React Testing Library setup)
-- [ ] E2E testing (Playwright or Cypress)
+- [x] E2E testing (Playwright implemented)
 - [x] Documentation for components (Storybook implemented)
 - [ ] Production Build & Deployment setup (CI/CD)
 
