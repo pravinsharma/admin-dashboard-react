@@ -8,7 +8,8 @@ import {
   Settings, 
   LogOut,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  ShoppingCart
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -16,6 +17,7 @@ const navItems = [
   { icon: LayoutDashboard, label: 'Dashboard', href: '/' },
   { icon: Users, label: 'Users', href: '/users' },
   { icon: Package, label: 'Products', href: '/products' },
+  { icon: ShoppingCart, label: 'Orders', href: '/orders' },
   { icon: Settings, label: 'Settings', href: '/settings' },
 ];
 

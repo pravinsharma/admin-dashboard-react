@@ -32,7 +32,7 @@ This document outlines the development plan for the React Admin Dashboard projec
 - [x] Dashboard Overview (Metrics, Analytics Charts with Recharts)
 - [x] User Management (CRUD operations implemented)
 - [x] Product/Inventory Management (CRUD operations implemented)
-- [ ] Order Tracking & History
+- [x] Order Tracking & History
 - [x] Notifications System (Toast notifications via Sonner)
 - [x] API Integration with React Query (Infrastructure setup)
 
