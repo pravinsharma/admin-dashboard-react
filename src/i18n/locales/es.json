@@ -1,0 +1,33 @@
+{
+  "common": {
+    "dashboard": "Tablero",
+    "users": "Usuarios",
+    "products": "Productos",
+    "orders": "Pedidos",
+    "calendar": "Calendario",
+    "settings": "Ajustes",
+    "logout": "Cerrar sesión",
+    "search": "Buscar...",
+    "add": "Añadir",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "status": "Estado",
+    "role": "Rol",
+    "actions": "Acciones"
+  },
+  "dashboard": {
+    "overview": "Resumen",
+    "total_revenue": "Ingresos Totales",
+    "active_users": "Usuarios Activos",
+    "total_products": "Productos Totales",
+    "total_orders": "Pedidos Totales",
+    "analytics": "Analítica"
+  },
+  "users": {
+    "title": "Usuarios",
+    "description": "Gestiona tu equipo y sus permisos.",
+    "add_user": "Añadir Usuario"
+  }
+}

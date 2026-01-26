@@ -5,6 +5,7 @@ import { useAppStore } from './store/useAppStore'
 import { QueryProvider } from './providers/QueryProvider'
 import { Toaster } from 'sonner'
 import './index.css'
+import './i18n/config';
 
 const Root = () => {
   const { theme } = useAppStore();

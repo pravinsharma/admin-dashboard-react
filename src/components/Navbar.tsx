@@ -4,6 +4,7 @@ import { useAuthStore } from '../store/useAuthStore';
 import { Input } from './ui/Input';
 import { Button } from './ui/Button';
 import { useNavigate } from 'react-router-dom';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 export function Navbar() {
   const { theme, toggleTheme } = useAppStore();
@@ -30,6 +31,7 @@ export function Navbar() {
         <Button variant="ghost" size="icon">
           <Bell className="h-5 w-5" />
         </Button>
+        <LanguageSwitcher />
         <Button variant="ghost" size="icon" onClick={() => navigate('/settings')}>
           <Settings className="h-5 w-5" />
         </Button>

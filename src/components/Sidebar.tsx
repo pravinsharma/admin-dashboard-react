@@ -14,18 +14,21 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 
-const navItems = [
-  { icon: LayoutDashboard, label: 'Dashboard', href: '/' },
-  { icon: Users, label: 'Users', href: '/users' },
-  { icon: Package, label: 'Products', href: '/products' },
-  { icon: ShoppingCart, label: 'Orders', href: '/orders' },
-  { icon: CalendarIcon, label: 'Calendar', href: '/calendar' },
-  { icon: Settings, label: 'Settings', href: '/settings' },
-];
+import { useTranslation } from 'react-i18next';
 
 export function Sidebar() {
+  const { t } = useTranslation();
   const [isCollapsed, setIsCollapsed] = useState(false);
   const location = useLocation();
+
+  const navItems = [
+    { icon: LayoutDashboard, label: t('common.dashboard'), href: '/' },
+    { icon: Users, label: t('common.users'), href: '/users' },
+    { icon: Package, label: t('common.products'), href: '/products' },
+    { icon: ShoppingCart, label: t('common.orders'), href: '/orders' },
+    { icon: CalendarIcon, label: t('common.calendar'), href: '/calendar' },
+    { icon: Settings, label: t('common.settings'), href: '/settings' },
+  ];
 
   return (
     <aside 
@@ -68,7 +71,7 @@ export function Sidebar() {
           className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors"
         >
           <LogOut size={20} />
-          {!isCollapsed && <span>Logout</span>}
+          {!isCollapsed && <span>{t('common.logout')}</span>}
         </button>
       </div>
     </aside>

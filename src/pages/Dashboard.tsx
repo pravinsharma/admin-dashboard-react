@@ -15,52 +15,55 @@ import {
   TableRow 
 } from '../components/ui/Table';
 
-const stats = [
-  { 
-    title: 'Total Revenue', 
-    value: '$45,231.89', 
-    change: '+20.1%', 
-    trend: 'up', 
-    icon: DollarSign 
-  },
-  { 
-    title: 'Subscriptions', 
-    value: '+2,350', 
-    change: '+180.1%', 
-    trend: 'up', 
-    icon: Users 
-  },
-  { 
-    title: 'Sales', 
-    value: '+12,234', 
-    change: '+19%', 
-    trend: 'up', 
-    icon: ShoppingCart 
-  },
-  { 
-    title: 'Active Now', 
-    value: '+573', 
-    change: '+201', 
-    trend: 'up', 
-    icon: TrendingUp 
-  },
-];
-
-const resentSales = [
-  { id: '1', customer: 'Liam Johnson', email: 'liam@example.com', amount: '$250.00', status: 'Approved' },
-  { id: '2', customer: 'Olivia Smith', email: 'olivia@example.com', amount: '$150.00', status: 'Pending' },
-  { id: '3', customer: 'Noah Williams', email: 'noah@example.com', amount: '$350.00', status: 'Approved' },
-  { id: '4', customer: 'Emma Brown', email: 'emma@example.com', amount: '$450.00', status: 'Declined' },
-  { id: '5', customer: 'Sophia Jones', email: 'sophia@example.com', amount: '$550.00', status: 'Approved' },
-];
-
+import { useTranslation } from 'react-i18next';
 import { DashboardOverview } from '../components/DashboardOverview';
 
 export default function Dashboard() {
+  const { t } = useTranslation();
+
+  const resentSales = [
+    { id: '1', customer: 'Liam Johnson', email: 'liam@example.com', amount: '$250.00', status: 'Approved' },
+    { id: '2', customer: 'Olivia Smith', email: 'olivia@example.com', amount: '$150.00', status: 'Pending' },
+    { id: '3', customer: 'Noah Williams', email: 'noah@example.com', amount: '$350.00', status: 'Approved' },
+    { id: '4', customer: 'Emma Brown', email: 'emma@example.com', amount: '$450.00', status: 'Declined' },
+    { id: '5', customer: 'Sophia Jones', email: 'sophia@example.com', amount: '$550.00', status: 'Approved' },
+  ];
+
+  const stats = [
+    { 
+      title: t('dashboard.total_revenue'), 
+      value: '$45,231.89', 
+      change: '+20.1%', 
+      trend: 'up', 
+      icon: DollarSign 
+    },
+    { 
+      title: t('common.users'), 
+      value: '+2,350', 
+      change: '+180.1%', 
+      trend: 'up', 
+      icon: Users 
+    },
+    { 
+      title: 'Sales', 
+      value: '+12,234', 
+      change: '+19%', 
+      trend: 'up', 
+      icon: ShoppingCart 
+    },
+    { 
+      title: 'Active Now', 
+      value: '+573', 
+      change: '+201', 
+      trend: 'up', 
+      icon: TrendingUp 
+    },
+  ];
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
+        <h2 className="text-3xl font-bold tracking-tight">{t('common.dashboard')}</h2>
         <div className="flex items-center space-x-2">
           <Button>Download Report</Button>
         </div>
@@ -91,7 +94,7 @@ export default function Dashboard() {
       <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-7">
         <Card className="lg:col-span-4">
           <CardHeader>
-            <CardTitle>Overview</CardTitle>
+            <CardTitle>{t('dashboard.overview')}</CardTitle>
             <CardDescription>
               Sales performance this year.
             </CardDescription>
