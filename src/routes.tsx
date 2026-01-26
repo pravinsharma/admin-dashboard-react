@@ -4,6 +4,8 @@ import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import Users from './pages/Users';
 import Products from './pages/Products';
+import Register from './pages/Register';
+import Settings from './pages/Settings';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { PublicRoute } from './components/PublicRoute';
 
@@ -14,6 +16,10 @@ const router = createBrowserRouter([
       {
         path: '/login',
         element: <Login />,
+      },
+      {
+        path: '/register',
+        element: <Register />,
       },
     ],
   },
@@ -38,7 +44,7 @@ const router = createBrowserRouter([
           },
           {
             path: 'settings',
-            element: <div className="p-4">Settings Page (Coming Soon)</div>,
+            element: <Settings />,
           },
         ],
       },

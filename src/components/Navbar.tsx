@@ -1,12 +1,14 @@
-import { Sun, Moon, Search, Bell, LogOut } from 'lucide-react';
+import { Sun, Moon, Search, Bell, LogOut, Settings } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import { useAuthStore } from '../store/useAuthStore';
 import { Input } from './ui/Input';
 import { Button } from './ui/Button';
+import { useNavigate } from 'react-router-dom';
 
 export function Navbar() {
   const { theme, toggleTheme } = useAppStore();
   const { user, logout } = useAuthStore();
+  const navigate = useNavigate();
 
   return (
     <header className="flex h-14 items-center border-b bg-card px-4 gap-4">
@@ -27,6 +29,9 @@ export function Navbar() {
         </Button>
         <Button variant="ghost" size="icon">
           <Bell className="h-5 w-5" />
+        </Button>
+        <Button variant="ghost" size="icon" onClick={() => navigate('/settings')}>
+          <Settings className="h-5 w-5" />
         </Button>
         
         <div className="flex items-center gap-2 ml-2 border-l pl-4">

@@ -24,7 +24,7 @@ This document outlines the development plan for the React Admin Dashboard projec
 - [x] User Login & Registration pages (Login implemented)
 - [x] JWT Authentication flow (Mock implementation with Zustand persistence)
 - [x] Protected Routes & Role-based Access Control (RBAC - Basic structure)
-- [ ] Profile Management (Settings, Password Change)
+- [x] Profile Management (Settings, Password Change)
 - [ ] Multi-factor Authentication (MFA) - optional
 
 ## 📊 Phase 4: Business Logic & Features
