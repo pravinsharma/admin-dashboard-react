@@ -50,4 +50,4 @@ This document outlines the development plan for the React Admin Dashboard projec
 - [x] Multi-language support (i18n)
 - [x] Advanced Data Grid features (Export, Filtering, Sorting)
 - [x] Calendar integration
-- [ ] Drag & Drop Dashboard customization
+- [x] Drag & Drop Dashboard customization
