@@ -2,6 +2,8 @@
 
 A feature-rich, high-performance admin dashboard built with **React 19**, **Vite**, and **Tailwind CSS v4**. This project showcases a modern component-driven architecture with a focus on performance, accessibility, and user experience.
 
+> **Note**: This entire project is AI generated using Antigravity. It shows the capabilities of AI in building complex web applications through vibe-based development.
+
 ## 🚀 Key Features
 
 - **🔐 Authentication**: Secure login/register flow with role-based access control and persistent sessions (Zustand + LocalStorage).
