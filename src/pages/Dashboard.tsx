@@ -54,6 +54,8 @@ const resentSales = [
   { id: '5', customer: 'Sophia Jones', email: 'sophia@example.com', amount: '$550.00', status: 'Approved' },
 ];
 
+import { DashboardOverview } from '../components/DashboardOverview';
+
 export default function Dashboard() {
   return (
     <div className="space-y-6">
@@ -94,8 +96,8 @@ export default function Dashboard() {
               Sales performance this year.
             </CardDescription>
           </CardHeader>
-          <CardContent className="h-[300px] flex items-center justify-center border-t">
-             <p className="text-muted-foreground">Chart integration (Phase 4) will go here.</p>
+          <CardContent className="h-[350px]">
+             <DashboardOverview />
           </CardContent>
         </Card>
 

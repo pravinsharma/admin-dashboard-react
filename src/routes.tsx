@@ -2,6 +2,8 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { MainLayout } from './layouts/MainLayout';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
+import Users from './pages/Users';
+import Products from './pages/Products';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { PublicRoute } from './components/PublicRoute';
 
@@ -28,11 +30,11 @@ const router = createBrowserRouter([
           },
           {
             path: 'users',
-            element: <div className="p-4">Users Page (Coming Soon)</div>,
+            element: <Users />,
           },
           {
             path: 'products',
-            element: <div className="p-4">Products Page (Coming Soon)</div>,
+            element: <Products />,
           },
           {
             path: 'settings',

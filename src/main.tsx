@@ -2,6 +2,8 @@ import React, { useEffect } from 'react'
 import ReactDOM from 'react-dom/client'
 import { AppRouter } from './routes'
 import { useAppStore } from './store/useAppStore'
+import { QueryProvider } from './providers/QueryProvider'
+import { Toaster } from 'sonner'
 import './index.css'
 
 const Root = () => {
@@ -17,7 +19,10 @@ const Root = () => {
 
   return (
     <React.StrictMode>
-      <AppRouter />
+      <QueryProvider>
+        <AppRouter />
+        <Toaster position="top-right" richColors />
+      </QueryProvider>
     </React.StrictMode>
   );
 };
