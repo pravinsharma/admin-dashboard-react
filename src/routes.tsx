@@ -10,6 +10,7 @@ const Users = lazy(() => import('./pages/Users'));
 const Products = lazy(() => import('./pages/Products'));
 const Orders = lazy(() => import('./pages/Orders'));
 const Register = lazy(() => import('./pages/Register'));
+const CalendarPage = lazy(() => import('./pages/Calendar'));
 const Settings = lazy(() => import('./pages/Settings'));
 
 const router = createBrowserRouter([
@@ -48,6 +49,10 @@ const router = createBrowserRouter([
           {
             path: 'orders',
             element: <Orders />,
+          },
+          {
+            path: 'calendar',
+            element: <CalendarPage />,
           },
           {
             path: 'settings',

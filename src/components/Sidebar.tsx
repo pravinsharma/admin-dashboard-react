@@ -9,7 +9,8 @@ import {
   LogOut,
   ChevronLeft,
   ChevronRight,
-  ShoppingCart
+  ShoppingCart,
+  Calendar as CalendarIcon
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -18,6 +19,7 @@ const navItems = [
   { icon: Users, label: 'Users', href: '/users' },
   { icon: Package, label: 'Products', href: '/products' },
   { icon: ShoppingCart, label: 'Orders', href: '/orders' },
+  { icon: CalendarIcon, label: 'Calendar', href: '/calendar' },
   { icon: Settings, label: 'Settings', href: '/settings' },
 ];
 
