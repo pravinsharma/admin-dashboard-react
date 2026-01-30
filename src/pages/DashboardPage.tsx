@@ -1,276 +1,417 @@
+import React from 'react';
 import { 
-  ArrowUpRight, 
-  MoreHorizontal, 
-  Filter
+  ChevronDown, 
+  ChevronUp, 
+  Play, 
+  Pause, 
+  Circle, 
+  CheckCircle2, 
+  ArrowUpRight,
+  Monitor,
+  MoreVertical,
+  Timer,
+  Users,
+  Package
 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
+  BarChart, 
+  Bar, 
   XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
-  ResponsiveContainer,
-  AreaChart,
-  Area,
-  PieChart,
-  Pie,
-  Cell,
-  BarChart,
-  Bar
+  ResponsiveContainer, 
+  Cell 
 } from 'recharts';
+import { cn } from '../utils/cn';
 
-const revenueData = [
-  { name: 'Apr 7', value: 30000 },
-  { name: 'Apr 8', value: 25000 },
-  { name: 'Apr 9', value: 45000 },
-  { name: 'Apr 10', value: 62800 },
-  { name: 'Apr 11', value: 40000 },
-  { name: 'Apr 12', value: 35000 },
-  { name: 'Apr 13', value: 55000 },
-  { name: 'Apr 14', value: 48000 },
+const progressData = [
+  { day: 'S', value: 10, active: false },
+  { day: 'M', value: 25, active: false },
+  { day: 'T', value: 20, active: false },
+  { day: 'W', value: 15, active: false },
+  { day: 'T', value: 35, active: false },
+  { day: 'F', value: 30, active: true },
+  { day: 'S', value: 10, active: false },
 ];
 
-const productSoldData = [
-  { name: 'Stools', value: 800, color: '#f59e0b' },
-  { name: 'Sofas', value: 600, color: '#ec4899' },
-  { name: 'Chairs', value: 400, color: '#8b5cf6' },
-  { name: 'Tables', value: 238, color: '#3b82f6' },
+const schedule = [
+  { time: '8:00 am', event: null },
+  { time: '9:00 am', event: { title: 'Weekly Team Sync', desc: 'Discuss progress on projects', avatars: ['A', 'B', 'C'] } },
+  { time: '10:00 am', event: null },
+  { time: '11:00 am', event: { title: 'Onboarding Session', desc: 'Introduction for new hires', avatars: ['D', 'E'] } },
 ];
 
-const topProducts = [
-  { name: 'Emerald Velvet', price: '$355.90', sold: '917 sold', img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=100' },
-  { name: 'Velvet Coral', price: '$279.00', sold: '804 sold', img: 'https://images.unsplash.com/photo-1583847268964-b28dc2f51ac9?auto=format&fit=crop&q=80&w=100' },
-  { name: 'Rotterdam', price: '$329.95', sold: '738 sold', img: 'https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&q=80&w=100' },
-  { name: 'Happy Yellow', price: '$315.50', sold: '684 sold', img: 'https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&q=80&w=100' },
+const onboardingTasks = [
+  { id: 1, title: 'Interview', time: 'Sep 13, 08:30', status: 'completed' },
+  { id: 2, title: 'Team Meeting', time: 'Sep 13, 10:30', status: 'completed' },
+  { id: 3, title: 'Project Update', time: 'Sep 13, 13:00', status: 'pending' },
+  { id: 4, title: 'Discuss Q3 Goals', time: 'Sep 13, 14:45', status: 'pending' },
+  { id: 5, title: 'HR Policy Review', time: 'Sep 13, 16:30', status: 'pending' },
 ];
 
-const recentOrders = [
-  { id: 1, product: 'Barhat blue', date: 'May 5', status: 'Received', price: '$359.90', customer: 'M-Starlight', img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=50' },
-  { id: 2, product: 'Soft Ginger', date: 'May 4', status: 'Received', price: '$420.78', customer: 'Serene W', img: 'https://images.unsplash.com/photo-1583847268964-b28dc2f51ac9?auto=format&fit=crop&q=80&w=50' },
-];
+const StatBar = ({ label, value, color }: { label: string, value: string, color: string }) => (
+  <div className="flex-1 space-y-2">
+    <div className="flex justify-between text-xs font-medium text-surface-500">
+      <span>{label}</span>
+      <span>{value}</span>
+    </div>
+    <div className="h-6 w-full bg-surface-100 rounded-full overflow-hidden p-1">
+      <div 
+        className={cn("h-full rounded-full transition-all duration-1000", color)} 
+        style={{ width: value }}
+      ></div>
+    </div>
+  </div>
+);
 
-const trafficData = [
-  { age: '45+', female: -40, male: 40 },
-  { age: '40+', female: -60, male: 65 },
-  { age: '35+', female: -75, male: 80 },
-  { age: '30+', female: -85, male: 90 },
-  { age: '25+', female: -70, male: 75 },
-  { age: '20+', female: -45, male: 50 },
-  { age: '15+', female: -30, male: 35 },
-  { age: '10+', female: -15, male: 20 },
-];
+const AccordionItem = ({ title, content, icon: Icon, isOpen, onClick }: any) => (
+  <div className="border-b border-surface-100/50 last:border-none">
+    <button 
+      onClick={onClick}
+      className="w-full py-4 flex items-center justify-between text-sm font-semibold text-surface-900 hover:text-primary-600 transition-colors"
+    >
+      <div className="flex items-center gap-3">
+        {Icon && <Icon size={18} className="text-surface-400" />}
+        <span>{title}</span>
+      </div>
+      {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+    </button>
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: 'auto', opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          className="overflow-hidden pb-4"
+        >
+          {content}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  </div>
+);
 
 export const DashboardPage = () => {
+  const [openAccordion, setOpenAccordion] = React.useState<string | null>('devices');
+  const [isTimerRunning, setIsTimerRunning] = React.useState(false);
+
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Total Revenue Chart */}
-        <div className="lg:col-span-2 bg-white p-6 rounded-[2rem] border border-surface-100 shadow-sm relative overflow-hidden">
-          <div className="flex justify-between items-start mb-6">
-            <div>
-              <p className="text-sm font-medium text-surface-500 mb-1">Total revenue</p>
-              <div className="flex items-center gap-3">
-                <h2 className="text-3xl font-bold text-surface-900">$17,086.92</h2>
-                <span className="flex items-center gap-1 text-xs font-semibold text-emerald-500 bg-emerald-50 px-2 py-1 rounded-lg">
-                  <ArrowUpRight size={14} /> 8.34%
-                </span>
+    <div className="space-y-12">
+      {/* Header Stats */}
+      <div className="flex flex-col gap-10">
+        <h1 className="text-5xl font-bold text-surface-900 tracking-tight">Welcome in, Nixtio</h1>
+        
+        <div className="flex flex-wrap items-end gap-12">
+          <div className="flex-1 min-w-[300px] flex gap-4">
+            <StatBar label="Interviews" value="15%" color="bg-[#1d1d1d] opacity-90" />
+            <StatBar label="Hired" value="15%" color="bg-[#fcc244]" />
+            <div className="flex-1 space-y-2">
+              <div className="flex justify-between text-xs font-medium text-surface-500">
+                <span>Project time</span>
+                <span>60%</span>
               </div>
-              <p className="text-[11px] text-surface-400 mt-1">Gained $9,721.54 this month</p>
+              <div className="h-6 w-full bg-surface-100 rounded-full border border-surface-200 overflow-hidden relative">
+                <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,transparent,transparent_8px,rgba(255,255,255,1)_8px,rgba(255,255,255,1)_16px)] opacity-40"></div>
+                <div className="h-full bg-white relative z-10" style={{ width: '60%' }}></div>
+              </div>
             </div>
-            <select className="bg-surface-50 border-none text-xs font-semibold rounded-lg px-3 py-2 outline-none">
-              <option>Monthly</option>
-            </select>
+            <StatBar label="Output" value="10%" color="bg-[#ebebeb] border border-surface-200" />
           </div>
-          <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={revenueData}>
-                <defs>
-                  <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.1}/>
-                    <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                <XAxis 
-                  dataKey="name" 
-                  axisLine={false} 
-                  tickLine={false} 
-                  tick={{ fill: '#94a3b8', fontSize: 11 }} 
-                  dy={10}
-                />
-                <YAxis 
-                  axisLine={false} 
-                  tickLine={false} 
-                  tick={{ fill: '#94a3b8', fontSize: 11 }}
-                  tickFormatter={(value) => `${value/1000}k`}
-                />
-                <Tooltip 
-                  contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)' }}
-                  cursor={{ stroke: '#3b82f6', strokeWidth: 2, strokeDasharray: '5 5' }}
-                />
-                <Area 
-                  type="monotone" 
-                  dataKey="value" 
-                  stroke="#3b82f6" 
-                  strokeWidth={3}
-                  fillOpacity={1} 
-                  fill="url(#colorValue)" 
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
 
-        {/* Top Products */}
-        <div className="bg-white p-6 rounded-[2rem] border border-surface-100 shadow-sm flex flex-col">
-          <div className="flex justify-between items-center mb-6">
-            <h3 className="font-bold text-surface-900">Top products</h3>
-            <button className="text-surface-400 hover:text-surface-900 transition-colors">
-              <MoreHorizontal size={20} />
-            </button>
-          </div>
-          <div className="space-y-5 flex-1">
-            {topProducts.map((product) => (
-              <div key={product.name} className="flex items-center gap-4 group cursor-pointer">
-                <div className="w-14 h-14 rounded-2xl overflow-hidden bg-surface-50">
-                  <img src={product.img} alt={product.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform" />
-                </div>
-                <div className="flex-1">
-                  <h4 className="text-sm font-bold text-surface-900">{product.name}</h4>
-                  <p className="text-[11px] text-surface-400">{product.sold}</p>
-                </div>
-                <div className="text-right">
-                  <p className="text-sm font-bold text-surface-900">{product.price}</p>
-                </div>
+          <div className="flex items-center gap-12 pb-1">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-surface-100 flex items-center justify-center text-surface-400 border border-surface-200">
+                <Users size={24} />
               </div>
-            ))}
+              <div>
+                <span className="text-4xl font-bold text-surface-900">78</span>
+                <p className="text-xs font-medium text-surface-400">Employe</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-surface-100 flex items-center justify-center text-surface-400 border border-surface-200">
+                <CheckCircle2 size={24} />
+              </div>
+              <div>
+                <span className="text-4xl font-bold text-surface-900">56</span>
+                <p className="text-xs font-medium text-surface-400">Hirings</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#ebebeb] flex items-center justify-center text-surface-400 border border-surface-200">
+                <Package size={24} />
+              </div>
+              <div>
+                <span className="text-4xl font-bold text-surface-900">203</span>
+                <p className="text-xs font-medium text-surface-400">Projects</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {/* Product Sold Doughnut */}
-        <div className="lg:col-span-1 bg-white p-6 rounded-[2rem] border border-surface-100 shadow-sm relative">
-           <h3 className="font-bold text-surface-900 mb-6">Product sold</h3>
-           <div className="h-48 relative">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={productSoldData}
-                    innerRadius={55}
-                    outerRadius={80}
-                    paddingAngle={5}
-                    dataKey="value"
-                  >
-                    {productSoldData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
-                    ))}
-                  </Pie>
-                </PieChart>
-              </ResponsiveContainer>
-              <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-2xl font-bold text-surface-900">2 038</span>
-                <span className="text-[10px] text-surface-400 font-medium">April</span>
-              </div>
-           </div>
-           <div className="grid grid-cols-2 gap-3 mt-4">
-              {productSoldData.map((item) => (
-                <div key={item.name} className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }}></span>
-                  <span className="text-[11px] font-medium text-surface-500">{item.name}</span>
-                </div>
-              ))}
-           </div>
-        </div>
-
-        {/* Total Income */}
-        <div className="lg:col-span-1 bg-white p-6 rounded-[2rem] border border-surface-100 shadow-sm">
-           <div className="flex justify-between items-start mb-4">
-              <h3 className="font-bold text-surface-900">Total income</h3>
-              <div className="p-1.5 bg-emerald-50 text-emerald-500 rounded-lg">
-                <ArrowUpRight size={18} />
-              </div>
-           </div>
-           <h2 className="text-3xl font-bold text-surface-900 mb-6">$215,835.89</h2>
-           <div className="w-full bg-surface-50 h-2 rounded-full overflow-hidden mb-2">
-              <div className="bg-emerald-400 h-full rounded-full" style={{ width: '65%' }}></div>
-           </div>
-           <p className="text-[11px] text-surface-400">24% increase compared to last week</p>
-        </div>
-
-        {/* Traffic Pyramid Chart */}
-        <div className="lg:col-span-2 bg-white p-6 rounded-[2rem] border border-surface-100 shadow-sm">
-          <div className="flex justify-between items-center mb-6">
-            <h3 className="font-bold text-surface-900">Traffic</h3>
-            <select className="bg-surface-50 border-none text-[10px] font-bold rounded-lg px-2 py-1 outline-none">
-              <option>All time</option>
-            </select>
-          </div>
-          <div className="flex justify-between text-[10px] font-bold mb-4 px-2">
-            <span className="text-rose-400 uppercase">Female</span>
-            <span className="text-primary-400 uppercase">Male</span>
-          </div>
-          <div className="h-48 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                layout="vertical"
-                data={trafficData}
-                margin={{ top: 0, right: 0, left: -40, bottom: 0 }}
-                barGap={-20}
-              >
-                <XAxis type="number" hide />
-                <YAxis dataKey="age" type="category" axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 10 }} />
-                <Bar dataKey="female" fill="#fb7185" barSize={4} radius={[0, 4, 4, 0]} />
-                <Bar dataKey="male" fill="#3b82f6" barSize={4} radius={[0, 4, 4, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      </div>
-
-      {/* Recent Orders */}
-      <div className="bg-white p-6 rounded-[2rem] border border-surface-100 shadow-sm">
-        <div className="flex justify-between items-center mb-6">
-          <h3 className="font-bold text-surface-900">Recent order</h3>
-          <button className="flex items-center gap-2 px-4 py-2 bg-surface-50 text-surface-600 rounded-xl text-xs font-bold hover:bg-surface-100 transition-colors">
-            <Filter size={14} /> Filter
-          </button>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="text-left text-[11px] font-semibold text-surface-400 uppercase tracking-wider">
-                <th className="pb-4">#</th>
-                <th className="pb-4">Product</th>
-                <th className="pb-4">Date</th>
-                <th className="pb-4">Status</th>
-                <th className="pb-4">Price</th>
-                <th className="pb-4">Customer</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-surface-50">
-              {recentOrders.map((order) => (
-                <tr key={order.id} className="group hover:bg-surface-50/50 transition-colors">
-                  <td className="py-4 text-sm font-medium text-surface-400">{order.id}</td>
-                  <td className="py-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl overflow-hidden bg-surface-50">
-                        <img src={order.img} alt={order.product} className="w-full h-full object-cover" />
+      <div className="grid grid-cols-12 gap-8">
+        {/* Left Side: Accordion & Schedule */}
+        <div className="col-span-12 lg:col-span-8 flex flex-col gap-8">
+          <div className="grid grid-cols-12 gap-8">
+            {/* Sidebar-ish Accordion Section */}
+            <div className="col-span-12 md:col-span-4 space-y-4">
+              <div className="aspect-[4/5] rounded-[2.5rem] overflow-hidden relative shadow-2xl group">
+                <img 
+                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&h=800&auto=format&fit=crop" 
+                  alt="Lora Piterson"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end">
+                   <h3 className="text-xl font-bold text-white">Lora Piterson</h3>
+                   <p className="text-xs text-white/70 font-medium">UX/UI Designer</p>
+                   <div className="mt-4 flex items-center justify-between">
+                      <div className="px-3 py-1.5 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold text-white border border-white/20">
+                         $1,200
                       </div>
-                      <span className="text-sm font-bold text-surface-900">{order.product}</span>
+                   </div>
+                </div>
+              </div>
+
+              <div className="bg-white/50 backdrop-blur-sm rounded-[2rem] p-6 border border-white/20">
+                <AccordionItem 
+                  title="Pension contributions" 
+                  isOpen={openAccordion === 'pension'} 
+                  onClick={() => setOpenAccordion('pension')}
+                />
+                <AccordionItem 
+                  title="Devices" 
+                  isOpen={openAccordion === 'devices'} 
+                  onClick={() => setOpenAccordion('devices')}
+                  content={
+                    <div className="flex items-center gap-3 p-3 bg-white rounded-2xl border border-surface-100 shadow-sm relative">
+                       <div className="w-10 h-10 rounded-xl bg-black flex items-center justify-center">
+                          <Monitor size={20} className="text-white" />
+                       </div>
+                       <div className="flex-1">
+                          <p className="text-xs font-bold text-surface-900">MacBook Air</p>
+                          <p className="text-[10px] text-surface-400">Version M1</p>
+                       </div>
+                       <MoreVertical size={16} className="text-surface-400" />
                     </div>
-                  </td>
-                  <td className="py-4 text-sm font-medium text-surface-500">{order.date}</td>
-                  <td className="py-4">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-500">
-                      {order.status}
-                    </span>
-                  </td>
-                  <td className="py-4 text-sm font-bold text-surface-900">{order.price}</td>
-                  <td className="py-4 text-sm font-medium text-surface-900">{order.customer}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                  }
+                />
+                <AccordionItem 
+                  title="Compensation Summary" 
+                  isOpen={openAccordion === 'compensation'} 
+                  onClick={() => setOpenAccordion('compensation')}
+                />
+                <AccordionItem 
+                  title="Employee Benefits" 
+                  isOpen={openAccordion === 'benefits'} 
+                  onClick={() => setOpenAccordion('benefits')}
+                />
+              </div>
+            </div>
+
+            {/* Middle Section: Progress, Activity, Schedule */}
+            <div className="col-span-12 md:col-span-8 space-y-8">
+              <div className="grid grid-cols-2 gap-8">
+                <div className="bg-white p-8 rounded-[3rem] border border-surface-100 shadow-sm relative overflow-hidden group">
+                  <div className="flex justify-between items-start mb-6">
+                    <div>
+                      <h4 className="text-lg font-bold text-surface-900">Progress</h4>
+                      <div className="flex items-baseline gap-2 mt-1">
+                        <span className="text-3xl font-bold text-surface-900">6.1 h</span>
+                        <span className="text-xs font-medium text-surface-500">Work Time this week</span>
+                      </div>
+                    </div>
+                    <button className="p-2 rounded-full border border-surface-100 hover:bg-surface-50 transition-all">
+                      <ArrowUpRight size={18} className="text-surface-900" />
+                    </button>
+                  </div>
+                  
+                  <div className="h-32 w-full mt-4">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={progressData}>
+                        <Bar 
+                          dataKey="value" 
+                          radius={[10, 10, 10, 10]}
+                          barSize={12}
+                        >
+                          {progressData.map((entry, index) => (
+                            <Cell 
+                              key={`cell-${index}`} 
+                              fill={entry.active ? '#fcc244' : '#1d1d1d'} 
+                            />
+                          ))}
+                        </Bar>
+                        <XAxis 
+                          dataKey="day" 
+                          axisLine={false} 
+                          tickLine={false} 
+                          tick={{ fill: '#a3a3a3', fontSize: 10, fontWeight: 600 }} 
+                          dy={10}
+                        />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                  {/* Floating badge like in image */}
+                  <div className="absolute top-[40%] right-8 px-3 py-1.5 bg-[#fcc244] rounded-full text-[10px] font-bold shadow-lg shadow-yellow-500/20 translate-y-[-50%]">
+                    5h 23m
+                  </div>
+                </div>
+
+                <div className="bg-white p-8 rounded-[3rem] border border-surface-100 shadow-sm relative text-center">
+                  <div className="flex justify-between items-center mb-6">
+                    <h4 className="text-lg font-bold text-surface-900">Time tracker</h4>
+                    <button className="p-2 rounded-full border border-surface-100 hover:bg-surface-50 transition-all">
+                      <ArrowUpRight size={18} className="text-surface-900" />
+                    </button>
+                  </div>
+                  
+                  <div className="relative w-32 h-32 mx-auto mb-6">
+                    <svg className="w-full h-full transform -rotate-90">
+                      <circle cx="64" cy="64" r="58" stroke="#f4f4f4" strokeWidth="8" fill="transparent" />
+                      <circle 
+                        cx="64" cy="64" r="58" stroke="#fcc244" strokeWidth="8" fill="transparent" 
+                        strokeDasharray="364.4" 
+                        strokeDashoffset="100" 
+                        strokeLinecap="round"
+                        className="transition-all duration-1000"
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                      <span className="text-2xl font-bold text-surface-900">02:35</span>
+                      <span className="text-[10px] font-medium text-surface-400 uppercase tracking-widest mt-1">Work Time</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-center gap-4">
+                    <button 
+                      onClick={() => setIsTimerRunning(!isTimerRunning)}
+                      className="w-10 h-10 rounded-full border border-surface-200 flex items-center justify-center text-surface-900 hover:bg-surface-100 transition-all"
+                    >
+                      {isTimerRunning ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" className="ml-0.5" />}
+                    </button>
+                    <button className="w-10 h-10 rounded-full bg-surface-900 flex items-center justify-center text-white shadow-lg shadow-black/20">
+                      <Timer size={18} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Schedule View */}
+              <div className="bg-white p-8 rounded-[3rem] border border-surface-100 shadow-sm">
+                <div className="flex items-center justify-between mb-8">
+                  <div className="text-xs font-bold text-surface-400">August</div>
+                  <div className="text-lg font-bold text-surface-900">September 2024</div>
+                  <div className="text-xs font-bold text-surface-400">October</div>
+                </div>
+
+                <div className="flex justify-between mb-10 px-4">
+                  {[
+                    { day: 'Mon', num: '22' },
+                    { day: 'Tue', num: '23' },
+                    { day: 'Wed', num: '24' },
+                    { day: 'Thu', num: '25' },
+                    { day: 'Fri', num: '26' },
+                    { day: 'Sat', num: '27' },
+                  ].map((d) => (
+                    <div key={d.num} className="flex flex-col items-center gap-1 group cursor-pointer">
+                      <span className="text-[10px] font-bold text-surface-400 uppercase tracking-tighter transition-colors group-hover:text-primary-500">{d.day}</span>
+                      <span className="text-base font-bold text-surface-500 group-hover:text-surface-900">{d.num}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="space-y-6 relative ml-16">
+                  <div className="absolute left-[-16px] top-0 bottom-0 w-[1px] bg-surface-100"></div>
+                  {schedule.map((slot) => (
+                    <div key={slot.time} className="relative flex items-center gap-8">
+                      <div className="absolute left-[-64px] text-[10px] font-bold text-surface-400 uppercase w-12 text-right">
+                        {slot.time}
+                      </div>
+                      <div className="w-full">
+                        {slot.event ? (
+                          <div className={cn(
+                            "p-5 rounded-2xl flex items-center justify-between shadow-sm border border-white/50",
+                            slot.event.title === 'Weekly Team Sync' ? "bg-surface-900 text-white" : "bg-white text-surface-900"
+                          )}>
+                            <div>
+                               <h5 className="text-sm font-bold">{slot.event.title}</h5>
+                               <p className={cn("text-[10px] mt-1", slot.event.title === 'Weekly Team Sync' ? "text-white/60" : "text-surface-400")}>{slot.event.desc}</p>
+                            </div>
+                            <div className="flex -space-x-2">
+                               {slot.event.avatars.map((a) => (
+                                 <div key={a} className="w-7 h-7 rounded-full border-2 border-surface-900 bg-surface-100 flex items-center justify-center text-[10px] font-bold text-surface-400 overflow-hidden">
+                                     <img src={`https://i.pravatar.cc/100?img=${Math.floor(Math.random() * 50)}`} alt="" />
+                                 </div>
+                               ))}
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="h-px w-full bg-surface-100/50"></div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side: Onboarding & Tasks */}
+        <div className="col-span-12 lg:col-span-4 flex flex-col gap-8">
+           <div className="bg-white p-8 rounded-[3.5rem] border border-surface-100 shadow-sm">
+              <div className="flex justify-between items-start mb-10">
+                 <h4 className="text-xl font-bold text-surface-900">Onboarding</h4>
+                 <span className="text-3xl font-bold text-surface-900">18%</span>
+              </div>
+              
+              <div className="mb-6 space-y-2">
+                 <div className="flex justify-between text-[10px] font-bold text-surface-400 uppercase tracking-widest px-1">
+                    <span>30%</span>
+                    <span>25%</span>
+                    <span>0%</span>
+                 </div>
+                 <div className="h-10 w-full flex gap-1 rounded-2xl overflow-hidden p-1.5 bg-surface-50">
+                    <div className="flex-[0.35] bg-[#fcc244] rounded-lg relative overflow-hidden flex items-center px-4">
+                       <span className="text-[10px] font-bold text-surface-900 relative z-10">Task</span>
+                       <div className="absolute inset-y-0 right-0 w-8 bg-white/20 skew-x-[20deg] translate-x-4"></div>
+                    </div>
+                    <div className="flex-[0.45] bg-surface-900 rounded-lg"></div>
+                    <div className="flex-[0.20] bg-surface-300 rounded-lg"></div>
+                 </div>
+              </div>
+
+              <div className="bg-surface-900 rounded-[2.5rem] mt-8 p-8 text-white">
+                 <div className="flex items-center justify-between mb-8">
+                    <h4 className="text-lg font-bold">Onboarding Task</h4>
+                    <span className="text-3xl font-bold opacity-80">2/8</span>
+                 </div>
+                 
+                 <div className="space-y-6">
+                    {onboardingTasks.map((task) => (
+                      <div key={task.id} className="flex items-center gap-4 group cursor-pointer">
+                         <div className={cn(
+                           "w-10 h-10 rounded-2xl flex items-center justify-center transition-all",
+                           task.status === 'completed' ? "bg-white/10 text-white/40" : "bg-white text-surface-900"
+                         )}>
+                            <Circle size={14} className={cn(task.status === 'completed' && "fill-white/10")} />
+                         </div>
+                         <div className="flex-1">
+                            <h5 className={cn("text-xs font-bold", task.status === 'completed' && "opacity-40")}>{task.title}</h5>
+                            <p className="text-[10px] opacity-40 mt-0.5">{task.time}</p>
+                         </div>
+                         {task.status === 'completed' && (
+                           <div className="w-5 h-5 rounded-full bg-[#fcc244] flex items-center justify-center text-surface-900">
+                              <CheckCircle2 size={12} strokeWidth={3} />
+                           </div>
+                         )}
+                         {task.status === 'pending' && (
+                            <div className="w-5 h-5 rounded-full border border-white/20"></div>
+                         )}
+                      </div>
+                    ))}
+                 </div>
+              </div>
+           </div>
         </div>
       </div>
     </div>

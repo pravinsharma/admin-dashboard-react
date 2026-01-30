@@ -8,25 +8,28 @@ import { AnalyticsPage } from './pages/AnalyticsPage';
 import { ProductsPage } from './pages/ProductsPage';
 import { StorePage, DiscountsPage, ShipmentsPage } from './pages/SalesSubPages';
 import { SettingsPage } from './pages/SettingsPage';
+import { ThemeProvider } from './context/ThemeContext';
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<DashboardLayout />}>
-          <Route index element={<DashboardPage />} />
-          <Route path="customers" element={<CustomersPage />} />
-          <Route path="orders" element={<OrdersPage />} />
-          <Route path="documents" element={<DocumentsPage />} />
-          <Route path="analytics" element={<AnalyticsPage />} />
-          <Route path="products" element={<ProductsPage />} />
-          <Route path="store" element={<StorePage />} />
-          <Route path="discounts" element={<DiscountsPage />} />
-          <Route path="shipments" element={<ShipmentsPage />} />
-          <Route path="settings" element={<SettingsPage />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <ThemeProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<DashboardLayout />}>
+            <Route index element={<DashboardPage />} />
+            <Route path="customers" element={<CustomersPage />} />
+            <Route path="orders" element={<OrdersPage />} />
+            <Route path="documents" element={<DocumentsPage />} />
+            <Route path="analytics" element={<AnalyticsPage />} />
+            <Route path="products" element={<ProductsPage />} />
+            <Route path="store" element={<StorePage />} />
+            <Route path="discounts" element={<DiscountsPage />} />
+            <Route path="shipments" element={<ShipmentsPage />} />
+            <Route path="settings" element={<SettingsPage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }
 

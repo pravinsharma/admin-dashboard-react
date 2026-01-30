@@ -1,46 +1,67 @@
-import { Search, Bell, Mail } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
+import { Settings, Bell, User } from 'lucide-react';
+import { cn } from '../../utils/cn';
+
+const navItems = [
+  { name: 'Dashboard', href: '/' },
+  { name: 'People', href: '/customers' },
+  { name: 'Hiring', href: '/orders' },
+  { name: 'Devices', href: '/documents' },
+  { name: 'Apps', href: '/analytics' },
+  { name: 'Salary', href: '/store' },
+  { name: 'Calendar', href: '/discounts' },
+  { name: 'Reviews', href: '/shipments' },
+];
 
 export const Header = () => {
   return (
-    <header className="h-20 bg-white/50 backdrop-blur-sm border-b border-surface-100 px-8 flex items-center justify-between z-20">
-      <div className="flex-1 max-w-2xl">
-        <div className="relative flex items-center">
-          <input
-            type="text"
-            placeholder="Search"
-            className="w-full pl-6 pr-14 py-3 bg-white border border-surface-100 rounded-2xl text-sm focus:outline-none focus:border-primary-500/50 shadow-sm"
-          />
-          <button className="absolute right-1.5 p-2 bg-primary-500 text-white rounded-xl shadow-lg shadow-primary-500/30 hover:bg-primary-600 transition-all">
-            <Search size={20} />
-          </button>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-6">
-        <div className="flex items-center gap-2">
-          <button className="p-3 text-surface-500 hover:text-surface-900 hover:bg-surface-50 rounded-2xl transition-all relative">
-            <Mail size={22} />
-            <span className="absolute top-3 right-3 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white"></span>
-          </button>
-          <button className="p-3 text-surface-500 hover:text-surface-900 hover:bg-surface-50 rounded-2xl transition-all relative">
-            <Bell size={22} />
-            <span className="absolute top-3 right-3 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white"></span>
-          </button>
+    <header className="h-24 px-10 flex items-center justify-between border-b border-surface-100/50 dark:border-white/5 transition-colors duration-300">
+      <div className="flex items-center gap-12">
+        <div className="text-2xl font-bold text-surface-900 dark:text-white tracking-tight">
+          Crextio
         </div>
         
-        <div className="flex items-center gap-3 pl-6 border-l border-surface-100">
-          <div className="text-right hidden sm:block">
-            <p className="text-sm font-semibold text-surface-900">Michelle Arnold</p>
-            <p className="text-[11px] font-medium text-surface-400">Sales manager</p>
+        <nav className="hidden xl:flex items-center gap-2">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.name}
+              to={item.href}
+              className={({ isActive }) => cn(
+                "px-5 py-2.5 text-sm font-medium transition-all rounded-full",
+                isActive 
+                  ? "bg-surface-900 dark:bg-white text-white dark:text-surface-900" 
+                  : "text-surface-500 dark:text-surface-400 hover:text-surface-900 dark:hover:text-white hover:bg-surface-100 dark:hover:bg-surface-800"
+              )}
+            >
+              {item.name}
+            </NavLink>
+          ))}
+        </nav>
+      </div>
+
+      <div className="flex items-center gap-4">
+        <NavLink 
+          to="/settings" 
+          className={({ isActive }) => cn(
+            "flex items-center gap-2 px-4 py-2 border border-surface-200 dark:border-surface-700 rounded-2xl text-sm font-medium transition-all hover:bg-surface-100 dark:hover:bg-surface-800",
+            isActive 
+              ? "bg-surface-100 dark:bg-surface-800 border-surface-300 dark:border-surface-600" 
+              : "text-surface-600 dark:text-surface-300"
+          )}
+        >
+          <Settings size={18} className="text-surface-500 dark:text-surface-400" />
+          <span className="text-surface-900 dark:text-white">Setting</span>
+        </NavLink>
+        
+        <button className="p-2.5 rounded-full border border-surface-200 dark:border-surface-700 hover:bg-surface-100 dark:hover:bg-surface-800 transition-all">
+          <Bell size={20} className="text-surface-500 dark:text-surface-400" />
+        </button>
+        
+        <button className="w-11 h-11 rounded-full border border-surface-200 dark:border-surface-700 p-0.5 overflow-hidden ring-2 ring-white dark:ring-surface-800 shadow-sm">
+          <div className="w-full h-full rounded-full bg-surface-100 dark:bg-surface-800 flex items-center justify-center">
+            <User size={20} className="text-surface-400 dark:text-surface-300" />
           </div>
-          <div className="w-11 h-11 rounded-2xl overflow-hidden ring-2 ring-surface-50">
-            <img 
-              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&h=150&auto=format&fit=crop" 
-              alt="Michelle Arnold"
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
+        </button>
       </div>
     </header>
   );

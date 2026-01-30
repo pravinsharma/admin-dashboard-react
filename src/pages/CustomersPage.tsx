@@ -1,4 +1,5 @@
 import { Search, Filter, MoreHorizontal, UserPlus } from 'lucide-react';
+import { cn } from '../utils/cn';
 
 const customers = [
   { id: 'C001', name: 'Alex Thompson', email: 'alex.t@example.com', orders: 12, spent: '$1,240.00', status: 'Active', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100' },
@@ -13,72 +14,70 @@ export const CustomersPage = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-surface-900">Customers</h1>
-          <p className="text-surface-500 text-sm">Manage your customer relationships and view order history.</p>
+          <h1 className="text-4xl font-bold text-surface-900 tracking-tight">People</h1>
+          <p className="text-surface-500 text-sm font-medium">Manage your team and view department history.</p>
         </div>
-        <button className="flex items-center gap-2 px-5 py-2.5 bg-primary-500 text-white rounded-2xl text-sm font-bold shadow-lg shadow-primary-500/30 hover:bg-primary-600 transition-all w-fit">
-          <UserPlus size={18} /> Add Customer
+        <button className="flex items-center gap-2 px-6 py-3 bg-surface-900 text-white rounded-2xl text-sm font-bold shadow-xl shadow-black/10 hover:bg-black transition-all w-fit">
+          <UserPlus size={18} /> Add Person
         </button>
       </div>
 
-      <div className="bg-white rounded-[2rem] border border-surface-100 shadow-sm overflow-hidden">
-        <div className="p-6 border-b border-surface-100 flex flex-col md:flex-row gap-4 justify-between">
+      <div className="bg-white/50 backdrop-blur-sm rounded-[3rem] border border-white/40 shadow-sm overflow-hidden p-2">
+        <div className="p-8 flex flex-col md:flex-row gap-4 justify-between items-center">
           <div className="relative flex-1 max-w-sm">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-surface-400" size={18} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-400" size={18} />
             <input 
               type="text" 
-              placeholder="Search customers..." 
-              className="w-full pl-10 pr-4 py-2.5 bg-surface-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-primary-500/20 outline-none"
+              placeholder="Search people..." 
+              className="w-full pl-12 pr-4 py-3 bg-surface-100/50 border-none rounded-2xl text-sm focus:ring-2 focus:ring-brand-yellow/20 outline-none font-medium"
             />
           </div>
           <div className="flex items-center gap-3">
-            <button className="flex items-center gap-2 px-4 py-2.5 bg-surface-50 text-surface-600 rounded-xl text-sm font-bold hover:bg-surface-100 transition-all">
+            <button className="flex items-center gap-2 px-5 py-3 bg-white text-surface-600 rounded-2xl text-sm font-bold border border-surface-100 hover:bg-surface-50 transition-all">
               <Filter size={16} /> Filter
-            </button>
-            <button className="p-2.5 text-surface-400 hover:text-surface-900 transition-colors">
-              <MoreHorizontal size={20} />
             </button>
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto px-6 pb-6">
           <table className="w-full text-left">
             <thead>
-              <tr className="text-[11px] font-semibold text-surface-400 uppercase tracking-wider border-b border-surface-50">
-                <th className="px-6 py-4">Customer</th>
+              <tr className="text-[10px] font-bold text-surface-400 uppercase tracking-widest border-b border-surface-100/50">
+                <th className="px-6 py-4">Employee</th>
                 <th className="px-6 py-4">Status</th>
-                <th className="px-6 py-4">Total Orders</th>
-                <th className="px-6 py-4">Total Spent</th>
-                <th className="px-6 py-4">Actions</th>
+                <th className="px-6 py-4">Department</th>
+                <th className="px-6 py-4">Projects</th>
+                <th className="px-6 py-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-surface-50">
+            <tbody className="divide-y divide-surface-100/30">
               {customers.map((customer) => (
-                <tr key={customer.id} className="group hover:bg-surface-50/50 transition-colors">
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl overflow-hidden bg-surface-100">
+                <tr key={customer.id} className="group hover:bg-white/40 transition-colors">
+                  <td className="px-6 py-5">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-2xl overflow-hidden bg-surface-100 border border-white">
                         <img src={customer.avatar} alt={customer.name} className="w-full h-full object-cover" />
                       </div>
                       <div>
                         <p className="text-sm font-bold text-surface-900">{customer.name}</p>
-                        <p className="text-xs text-surface-400">{customer.email}</p>
+                        <p className="text-xs text-surface-400 font-medium">{customer.email}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-6 py-4">
-                    <span className={`inline-flex px-2.5 py-1 rounded-full text-[10px] font-bold ${
-                      customer.status === 'VIP' ? 'bg-amber-50 text-amber-600' :
+                  <td className="px-6 py-5">
+                    <span className={cn(
+                      "inline-flex px-3 py-1 rounded-full text-[10px] font-bold",
+                      customer.status === 'VIP' ? 'bg-[#fcc244] text-surface-900 shadow-sm' :
                       customer.status === 'Active' ? 'bg-emerald-50 text-emerald-600' :
                       'bg-surface-100 text-surface-500'
-                    }`}>
+                    )}>
                       {customer.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-sm font-medium text-surface-600">{customer.orders}</td>
-                  <td className="px-6 py-4 text-sm font-bold text-surface-900">{customer.spent}</td>
-                  <td className="px-6 py-4">
-                    <button className="text-surface-400 hover:text-primary-500 transition-colors">
+                  <td className="px-6 py-5 text-sm font-semibold text-surface-600">Product Design</td>
+                  <td className="px-6 py-5 text-sm font-bold text-surface-900">{customer.orders} Projects</td>
+                  <td className="px-6 py-5 text-right">
+                    <button className="p-2 text-surface-400 hover:text-surface-900 transition-colors">
                       <MoreHorizontal size={18} />
                     </button>
                   </td>
