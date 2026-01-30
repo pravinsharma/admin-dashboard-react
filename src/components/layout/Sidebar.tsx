@@ -1,102 +1,127 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { 
-  LayoutDashboard, 
+  Home, 
   Users, 
-  Settings, 
+  ShoppingBag, 
+  Paperclip, 
   BarChart3, 
-  Mail, 
-  Bell,
+  Package,
+  Store,
+  Tag,
+  Truck,
+  Settings,
+  LogOut,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  ShieldCheck
 } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { motion } from 'framer-motion';
 
-const navigation = [
-  { name: 'Dashboard', href: '/', icon: LayoutDashboard },
-  { name: 'Users', href: '/users', icon: Users },
+const menuItems = [
+  { name: 'Home', href: '/', icon: Home },
+  { name: 'Customers', href: '/customers', icon: Users },
+  { name: 'Orders', href: '/orders', icon: ShoppingBag, badge: 12 },
+  { name: 'Documents', href: '/documents', icon: Paperclip },
   { name: 'Analytics', href: '/analytics', icon: BarChart3 },
-  { name: 'Messages', href: '/messages', icon: Mail },
-  { name: 'Notifications', href: '/notifications', icon: Bell },
-  { name: 'Settings', href: '/settings', icon: Settings },
+  { name: 'Products', href: '/products', icon: Package },
+];
+
+const salesItems = [
+  { name: 'My store', href: '/store', icon: Store },
+  { name: 'Discounts', href: '/discounts', icon: Tag },
+  { name: 'Shipments', href: '/shipments', icon: Truck },
 ];
 
 export const Sidebar = () => {
   const [isCollapsed, setIsCollapsed] = React.useState(false);
+
+  const NavItem = ({ item }: { item: typeof menuItems[0] }) => (
+    <NavLink
+      to={item.href}
+      className={({ isActive }) => cn(
+        "flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group relative",
+        isActive 
+          ? "bg-primary-500 text-white shadow-lg shadow-primary-500/20" 
+          : "text-surface-500 hover:bg-surface-50 hover:text-surface-900"
+      )}
+    >
+      <item.icon size={20} className="shrink-0" />
+      {!isCollapsed && (
+        <motion.span
+          initial={{ opacity: 0, x: -10 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="text-sm font-medium whitespace-nowrap"
+        >
+          {item.name}
+        </motion.span>
+      )}
+      {item.badge && !isCollapsed && (
+        <span className="ml-auto bg-primary-500 text-white text-[10px] px-1.5 py-0.5 rounded-full border-2 border-white">
+          {item.badge}
+        </span>
+      )}
+    </NavLink>
+  );
 
   return (
     <motion.aside
       initial={false}
       animate={{ width: isCollapsed ? '80px' : '260px' }}
       className={cn(
-        "relative flex flex-col h-screen bg-white border-r border-surface-200 transition-all duration-300 ease-in-out z-30",
+        "relative flex flex-col h-screen bg-white border-r border-surface-100 transition-all duration-300 ease-in-out z-30",
         isCollapsed ? "w-20" : "w-64"
       )}
     >
-      <div className="flex items-center justify-between h-16 px-6 border-b border-surface-200">
+      <div className="flex items-center gap-3 h-20 px-6">
+        <div className="w-10 h-10 bg-primary-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary-500/30">
+          <ShieldCheck size={24} />
+        </div>
         {!isCollapsed && (
           <motion.span 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-xl font-bold bg-gradient-to-r from-primary-600 to-primary-400 bg-clip-text text-transparent"
+            className="text-xl font-bold text-surface-900"
           >
-            AdminPro
+            Marketeo
           </motion.span>
         )}
-        <button
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          className="p-1.5 rounded-lg bg-surface-50 hover:bg-surface-100 text-surface-600 transition-colors"
-        >
-          {isCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+      </div>
+
+      <div className="flex-1 px-4 py-4 space-y-8 overflow-y-auto custom-scrollbar">
+        <div>
+          {!isCollapsed && <p className="px-3 mb-4 text-[11px] font-semibold text-surface-400 uppercase tracking-wider">Menu</p>}
+          <nav className="space-y-1">
+            {menuItems.map((item) => <NavItem key={item.name} item={item} />)}
+          </nav>
+        </div>
+
+        <div>
+          {!isCollapsed && <p className="px-3 mb-4 text-[11px] font-semibold text-surface-400 uppercase tracking-wider">Sales</p>}
+          <nav className="space-y-1">
+            {salesItems.map((item) => <NavItem key={item.name} item={item} />)}
+          </nav>
+        </div>
+      </div>
+
+      <div className="p-4 space-y-1 border-t border-surface-100">
+        <NavLink to="/settings" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-surface-500 hover:bg-surface-50 hover:text-surface-900 transition-all">
+          <Settings size={20} />
+          {!isCollapsed && <span className="text-sm font-medium">Settings</span>}
+        </NavLink>
+        <button className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-rose-500 hover:bg-rose-50 transition-all w-full">
+          <LogOut size={20} />
+          {!isCollapsed && <span className="text-sm font-medium">Log out</span>}
         </button>
       </div>
 
-      <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
-        {navigation.map((item) => (
-          <NavLink
-            key={item.name}
-            to={item.href}
-            className={({ isActive }) => cn(
-              "flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-200 group",
-              isActive 
-                ? "bg-primary-50 text-primary-600 font-medium" 
-                : "text-surface-600 hover:bg-surface-50 hover:text-surface-900"
-            )}
-          >
-            <item.icon size={20} className={cn(
-              "shrink-0 transition-colors",
-              "group-hover:text-primary-500"
-            )} />
-            {!isCollapsed && (
-              <motion.span
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="whitespace-nowrap"
-              >
-                {item.name}
-              </motion.span>
-            )}
-          </NavLink>
-        ))}
-      </nav>
-
-      <div className="p-4 border-t border-surface-200">
-        <div className={cn(
-          "flex items-center gap-3 p-2 rounded-xl bg-surface-50",
-          isCollapsed ? "justify-center" : ""
-        )}>
-          <div className="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-xs shrink-0">
-            JD
-          </div>
-          {!isCollapsed && (
-            <div className="flex flex-col overflow-hidden">
-              <span className="text-sm font-medium text-surface-900 truncate">John Doe</span>
-              <span className="text-xs text-surface-500 truncate">Admin</span>
-            </div>
-          )}
-        </div>
-      </div>
+      <button
+        onClick={() => setIsCollapsed(!isCollapsed)}
+        className="absolute top-7 -right-3 w-6 h-6 rounded-full bg-white border border-surface-200 flex items-center justify-center text-surface-400 hover:text-primary-500 transition-colors z-40 hidden md:flex"
+      >
+        {isCollapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
+      </button>
     </motion.aside>
   );
 };

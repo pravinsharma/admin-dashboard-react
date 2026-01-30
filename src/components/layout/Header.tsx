@@ -1,30 +1,46 @@
-import { Search, Bell, User } from 'lucide-react';
+import { Search, Bell, Mail } from 'lucide-react';
 
 export const Header = () => {
   return (
-    <header className="sticky top-0 h-16 bg-white/80 backdrop-blur-md border-b border-surface-200 px-8 flex items-center justify-between z-20">
-      <div className="flex-1 max-w-xl">
-        <div className="relative group">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-surface-400 group-focus-within:text-primary-500 transition-colors" size={18} />
+    <header className="h-20 bg-white/50 backdrop-blur-sm border-b border-surface-100 px-8 flex items-center justify-between z-20">
+      <div className="flex-1 max-w-2xl">
+        <div className="relative flex items-center">
           <input
             type="text"
-            placeholder="Search dashboard..."
-            className="w-full pl-10 pr-4 py-2 bg-surface-50 border-transparent border focus:border-primary-500/30 focus:bg-white rounded-xl text-sm transition-all outline-none"
+            placeholder="Search"
+            className="w-full pl-6 pr-14 py-3 bg-white border border-surface-100 rounded-2xl text-sm focus:outline-none focus:border-primary-500/50 shadow-sm"
           />
+          <button className="absolute right-1.5 p-2 bg-primary-500 text-white rounded-xl shadow-lg shadow-primary-500/30 hover:bg-primary-600 transition-all">
+            <Search size={20} />
+          </button>
         </div>
       </div>
 
-      <div className="flex items-center gap-4">
-        <button className="relative p-2 text-surface-500 hover:text-surface-900 hover:bg-surface-50 rounded-xl transition-all">
-          <Bell size={20} />
-          <span className="absolute top-2 right-2 w-2 h-2 bg-primary-500 rounded-full border-2 border-white"></span>
-        </button>
-        <div className="h-8 w-[1px] bg-surface-200 mx-2"></div>
-        <button className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-surface-50 transition-all">
-          <div className="w-8 h-8 rounded-full bg-surface-200 flex items-center justify-center text-surface-600">
-            <User size={18} />
+      <div className="flex items-center gap-6">
+        <div className="flex items-center gap-2">
+          <button className="p-3 text-surface-500 hover:text-surface-900 hover:bg-surface-50 rounded-2xl transition-all relative">
+            <Mail size={22} />
+            <span className="absolute top-3 right-3 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white"></span>
+          </button>
+          <button className="p-3 text-surface-500 hover:text-surface-900 hover:bg-surface-50 rounded-2xl transition-all relative">
+            <Bell size={22} />
+            <span className="absolute top-3 right-3 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white"></span>
+          </button>
+        </div>
+        
+        <div className="flex items-center gap-3 pl-6 border-l border-surface-100">
+          <div className="text-right hidden sm:block">
+            <p className="text-sm font-semibold text-surface-900">Michelle Arnold</p>
+            <p className="text-[11px] font-medium text-surface-400">Sales manager</p>
           </div>
-        </button>
+          <div className="w-11 h-11 rounded-2xl overflow-hidden ring-2 ring-surface-50">
+            <img 
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&h=150&auto=format&fit=crop" 
+              alt="Michelle Arnold"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
       </div>
     </header>
   );
