@@ -1,67 +1,44 @@
-import { NavLink } from 'react-router-dom';
-import { Settings, Bell, User } from 'lucide-react';
-import { cn } from '../../utils/cn';
-
-const navItems = [
-  { name: 'Dashboard', href: '/' },
-  { name: 'People', href: '/customers' },
-  { name: 'Hiring', href: '/orders' },
-  { name: 'Devices', href: '/documents' },
-  { name: 'Apps', href: '/analytics' },
-  { name: 'Salary', href: '/store' },
-  { name: 'Calendar', href: '/discounts' },
-  { name: 'Reviews', href: '/shipments' },
-];
+import { useTheme } from '../../context/ThemeContext';
+import { Moon, Sun } from 'lucide-react';
 
 export const Header = () => {
+  const { theme, toggleTheme } = useTheme();
+
   return (
-    <header className="h-24 px-10 flex items-center justify-between border-b border-surface-100/50 dark:border-white/5 transition-colors duration-300">
-      <div className="flex items-center gap-12">
-        <div className="text-2xl font-bold text-surface-900 dark:text-white tracking-tight">
-          Ixtio
-        </div>
-        
-        <nav className="hidden xl:flex items-center gap-2">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.name}
-              to={item.href}
-              className={({ isActive }) => cn(
-                "px-5 py-2.5 text-sm font-medium transition-all rounded-full",
-                isActive 
-                  ? "bg-surface-900 dark:bg-white text-white dark:text-surface-900" 
-                  : "text-surface-500 dark:text-surface-400 hover:text-surface-900 dark:hover:text-white hover:bg-surface-100 dark:hover:bg-surface-800"
-              )}
-            >
-              {item.name}
-            </NavLink>
-          ))}
-        </nav>
+    <header className="h-20 px-8 flex items-center justify-between">
+      {/* Breadcrumbs */}
+      <div className="flex items-center gap-2 text-sm">
+        <span className="text-truffl-text-dim hover:text-white transition-colors cursor-pointer">Overview</span>
+        <span className="text-truffl-text-dim">/</span>
+        <span className="text-truffl-text-dim hover:text-white transition-colors cursor-pointer">Building Overview</span>
+        <span className="text-truffl-text-dim">/</span>
+        <span className="text-truffl-text font-medium">Floor Overview</span>
       </div>
 
-      <div className="flex items-center gap-4">
-        <NavLink 
-          to="/settings" 
-          className={({ isActive }) => cn(
-            "flex items-center gap-2 px-4 py-2 border border-surface-200 dark:border-surface-700 rounded-2xl text-sm font-medium transition-all hover:bg-surface-100 dark:hover:bg-surface-800",
-            isActive 
-              ? "bg-surface-100 dark:bg-surface-800 border-surface-300 dark:border-surface-600" 
-              : "text-surface-600 dark:text-surface-300"
-          )}
-        >
-          <Settings size={18} className="text-surface-500 dark:text-surface-400" />
-          <span className="text-surface-900 dark:text-white">Setting</span>
-        </NavLink>
-        
-        <button className="p-2.5 rounded-full border border-surface-200 dark:border-surface-700 hover:bg-surface-100 dark:hover:bg-surface-800 transition-all">
-          <Bell size={20} className="text-surface-500 dark:text-surface-400" />
-        </button>
-        
-        <button className="w-11 h-11 rounded-full border border-surface-200 dark:border-surface-700 p-0.5 overflow-hidden ring-2 ring-white dark:ring-surface-800 shadow-sm">
-          <div className="w-full h-full rounded-full bg-surface-100 dark:bg-surface-800 flex items-center justify-center">
-            <User size={20} className="text-surface-400 dark:text-surface-300" />
-          </div>
-        </button>
+      <div className="flex items-center gap-6">
+        {/* Theme Toggle */}
+        <div className="flex items-center gap-3">
+           <span className="text-xs font-medium text-truffl-text-dim">Light</span>
+           <button 
+             onClick={toggleTheme}
+             className="w-12 h-6 rounded-full bg-truffl-card border border-white/10 relative flex items-center p-1 transition-colors"
+           >
+              <div className={`w-4 h-4 rounded-full bg-truffl-green shadow-sm transform transition-transform duration-300 ${theme === 'dark' ? 'translate-x-[22px]' : 'translate-x-0'}`}>
+                 {theme === 'dark' ? <Moon size={10} className="text-truffl-bg absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" /> : <Sun size={10} className="text-truffl-bg absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />}
+              </div>
+           </button>
+           <span className="text-xs font-medium text-white">Dark</span>
+        </div>
+
+        {/* User Pill */}
+        <div className="flex items-center gap-3 pl-6 border-l border-white/10">
+           <div className="bg-truffl-card border border-white/10 rounded-full px-4 py-1.5 flex items-center gap-3">
+              <span className="text-sm font-medium text-truffl-text">Hello, Clara 🙏</span>
+           </div>
+           <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center font-bold text-black text-lg">
+              C
+           </div>
+        </div>
       </div>
     </header>
   );

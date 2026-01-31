@@ -1,13 +1,12 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { DashboardLayout } from './components/layout/DashboardLayout';
 import { DashboardPage } from './pages/DashboardPage';
-import { CustomersPage } from './pages/CustomersPage';
-import { OrdersPage } from './pages/OrdersPage';
-import { DocumentsPage } from './pages/DocumentsPage';
-import { AnalyticsPage } from './pages/AnalyticsPage';
-import { ProductsPage } from './pages/ProductsPage';
-import { StorePage, DiscountsPage, ShipmentsPage } from './pages/SalesSubPages';
-import { SettingsPage } from './pages/SettingsPage';
+import { AccountPage } from './pages/AccountPage';
+import { OrganizationPage } from './pages/OrganizationPage';
+import { UserPage } from './pages/UserPage';
+import { StorePage } from './pages/StorePage';
+import { DevicePage } from './pages/DevicePage';
+import { RoomPage } from './pages/RoomPage';
 import { ThemeProvider } from './context/ThemeContext';
 
 function App() {
@@ -17,15 +16,13 @@ function App() {
         <Routes>
           <Route path="/" element={<DashboardLayout />}>
             <Route index element={<DashboardPage />} />
-            <Route path="customers" element={<CustomersPage />} />
-            <Route path="orders" element={<OrdersPage />} />
-            <Route path="documents" element={<DocumentsPage />} />
-            <Route path="analytics" element={<AnalyticsPage />} />
-            <Route path="products" element={<ProductsPage />} />
+            <Route path="account" element={<AccountPage />} />
+            <Route path="organization" element={<OrganizationPage />} />
+            <Route path="user" element={<UserPage />} />
             <Route path="store" element={<StorePage />} />
-            <Route path="discounts" element={<DiscountsPage />} />
-            <Route path="shipments" element={<ShipmentsPage />} />
-            <Route path="settings" element={<SettingsPage />} />
+            <Route path="device" element={<DevicePage />} />
+            <Route path="room" element={<RoomPage />} />
+            <Route path="store-device" element={<DevicePage />} /> {/* Reusing DevicePage for Store Device as example */}
           </Route>
         </Routes>
       </BrowserRouter>

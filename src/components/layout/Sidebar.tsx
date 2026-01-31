@@ -1,127 +1,153 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { 
-  Home, 
+  LayoutDashboard, 
+  User, 
+  Building2, 
   Users, 
-  ShoppingBag, 
-  Paperclip, 
-  BarChart3, 
-  Package,
-  Store,
-  Tag,
-  Truck,
-  Settings,
-  LogOut,
-  ChevronLeft,
-  ChevronRight,
-  ShieldCheck
+  Store, 
+  Smartphone, 
+  Sofa, 
+  ArrowRight 
 } from 'lucide-react';
 import { cn } from '../../utils/cn';
-import { motion } from 'framer-motion';
 
-const menuItems = [
-  { name: 'Home', href: '/', icon: Home },
-  { name: 'Customers', href: '/customers', icon: Users },
-  { name: 'Orders', href: '/orders', icon: ShoppingBag, badge: 12 },
-  { name: 'Documents', href: '/documents', icon: Paperclip },
-  { name: 'Analytics', href: '/analytics', icon: BarChart3 },
-  { name: 'Products', href: '/products', icon: Package },
+const accountItems = [
+  { name: 'Account', href: '/account', icon: User },
+  { name: 'Organization', href: '/organization', icon: Building2 },
+  { name: 'User', href: '/user', icon: Users },
 ];
 
-const salesItems = [
-  { name: 'My store', href: '/store', icon: Store },
-  { name: 'Discounts', href: '/discounts', icon: Tag },
-  { name: 'Shipments', href: '/shipments', icon: Truck },
+const orgItems = [
+  { name: 'Store', href: '/store', icon: Store },
+  { name: 'Device', href: '/device', icon: Smartphone },
+];
+
+const storeItems = [
+  { name: 'Room', href: '/room', icon: Sofa },
+  { name: 'Device', href: '/store-device', icon: Smartphone },
 ];
 
 export const Sidebar = () => {
-  const [isCollapsed, setIsCollapsed] = React.useState(false);
-
-  const NavItem = ({ item }: { item: typeof menuItems[0] }) => (
-    <NavLink
-      to={item.href}
-      className={({ isActive }) => cn(
-        "flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group relative",
-        isActive 
-          ? "bg-primary-500 text-white shadow-lg shadow-primary-500/20" 
-          : "text-surface-500 hover:bg-surface-50 hover:text-surface-900"
-      )}
-    >
-      <item.icon size={20} className="shrink-0" />
-      {!isCollapsed && (
-        <motion.span
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="text-sm font-medium whitespace-nowrap"
-        >
-          {item.name}
-        </motion.span>
-      )}
-      {item.badge && !isCollapsed && (
-        <span className="ml-auto bg-primary-500 text-white text-[10px] px-1.5 py-0.5 rounded-full border-2 border-white">
-          {item.badge}
-        </span>
-      )}
-    </NavLink>
-  );
-
   return (
-    <motion.aside
-      initial={false}
-      animate={{ width: isCollapsed ? '80px' : '260px' }}
-      className={cn(
-        "relative flex flex-col h-screen bg-white border-r border-surface-100 transition-all duration-300 ease-in-out z-30",
-        isCollapsed ? "w-20" : "w-64"
-      )}
-    >
-      <div className="flex items-center gap-3 h-20 px-6">
-        <div className="w-10 h-10 bg-primary-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary-500/30">
-          <ShieldCheck size={24} />
-        </div>
-        {!isCollapsed && (
-          <motion.span 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-xl font-bold text-surface-900"
-          >
-            Marketeo
-          </motion.span>
-        )}
-      </div>
-
-      <div className="flex-1 px-4 py-4 space-y-8 overflow-y-auto custom-scrollbar">
-        <div>
-          {!isCollapsed && <p className="px-3 mb-4 text-[11px] font-semibold text-surface-400 uppercase tracking-wider">Menu</p>}
-          <nav className="space-y-1">
-            {menuItems.map((item) => <NavItem key={item.name} item={item} />)}
-          </nav>
-        </div>
-
-        <div>
-          {!isCollapsed && <p className="px-3 mb-4 text-[11px] font-semibold text-surface-400 uppercase tracking-wider">Sales</p>}
-          <nav className="space-y-1">
-            {salesItems.map((item) => <NavItem key={item.name} item={item} />)}
-          </nav>
+    <aside className="w-64 h-screen bg-truffl-bg sticky top-0 flex flex-col border-r border-white/5 overflow-y-auto">
+      {/* Logo */}
+      <div className="h-20 flex items-center px-8">
+        <div className="flex items-center gap-2 text-truffl-green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+            <path d="M8 12h8" />
+            <path d="M12 8v8" />
+          </svg>
+          <span className="text-xl font-bold tracking-wide">truffl</span>
         </div>
       </div>
 
-      <div className="p-4 space-y-1 border-t border-surface-100">
-        <NavLink to="/settings" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-surface-500 hover:bg-surface-50 hover:text-surface-900 transition-all">
-          <Settings size={20} />
-          {!isCollapsed && <span className="text-sm font-medium">Settings</span>}
+      <div className="flex-1 px-4 py-6 space-y-8">
+        {/* Dashboard Button */}
+        <NavLink 
+          to="/" 
+          className={({ isActive }) => cn(
+            "flex items-center gap-3 px-4 py-3 rounded-full transition-all text-sm font-semibold",
+            isActive 
+              ? "bg-truffl-green text-truffl-bg shadow-lg shadow-truffl-green/20" 
+              : "text-truffl-text-dim hover:text-white hover:bg-white/5"
+          )}
+        >
+          <LayoutDashboard size={18} />
+          <span>Dashboard</span>
         </NavLink>
-        <button className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-rose-500 hover:bg-rose-50 transition-all w-full">
-          <LogOut size={20} />
-          {!isCollapsed && <span className="text-sm font-medium">Log out</span>}
-        </button>
+
+        {/* Account Management */}
+        <div>
+          <p className="px-4 mb-3 text-[10px] font-bold text-truffl-text-dim/50 uppercase tracking-widest">Account Management</p>
+          <nav className="space-y-1">
+            {accountItems.map((item) => (
+              <NavLink
+                key={item.name}
+                to={item.href}
+                className={({ isActive }) => cn(
+                  "flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all text-sm font-medium",
+                  isActive 
+                    ? "text-white bg-white/10" 
+                    : "text-truffl-text-dim hover:text-white hover:bg-white/5"
+                )}
+              >
+                <item.icon size={18} />
+                <span>{item.name}</span>
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+
+        {/* Organization Utilities */}
+        <div>
+          <p className="px-4 mb-3 text-[10px] font-bold text-truffl-text-dim/50 uppercase tracking-widest">Organization Utilities</p>
+          <nav className="space-y-1">
+            {orgItems.map((item) => (
+              <NavLink
+                key={item.name}
+                to={item.href}
+                className={({ isActive }) => cn(
+                  "flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all text-sm font-medium",
+                  isActive 
+                    ? "text-white bg-white/10" 
+                    : "text-truffl-text-dim hover:text-white hover:bg-white/5"
+                )}
+              >
+                <item.icon size={18} />
+                <span>{item.name}</span>
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+
+        {/* Store Utilities */}
+        <div>
+          <p className="px-4 mb-3 text-[10px] font-bold text-truffl-text-dim/50 uppercase tracking-widest">Store Utilities</p>
+          <nav className="space-y-1">
+            {storeItems.map((item) => (
+              <NavLink
+                key={item.name}
+                to={item.href}
+                className={({ isActive }) => cn(
+                  "flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all text-sm font-medium",
+                  isActive 
+                    ? "text-white bg-white/10" 
+                    : "text-truffl-text-dim hover:text-white hover:bg-white/5"
+                )}
+              >
+                <item.icon size={18} />
+                <span>{item.name}</span>
+              </NavLink>
+            ))}
+          </nav>
+        </div>
       </div>
 
-      <button
-        onClick={() => setIsCollapsed(!isCollapsed)}
-        className="absolute top-7 -right-3 w-6 h-6 rounded-full bg-white border border-surface-200 flex items-center justify-center text-surface-400 hover:text-primary-500 transition-colors z-40 hidden md:flex"
-      >
-        {isCollapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
-      </button>
-    </motion.aside>
+      {/* Bottom Card */}
+      <div className="p-4 mt-auto">
+        <div className="relative rounded-2xl overflow-hidden h-32 group cursor-pointer">
+          <img 
+            src="https://images.unsplash.com/photo-1545259741-2ea19945a63c?q=80&w=400&auto=format&fit=crop" 
+            alt="Living Room" 
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 to-black/20 p-4 flex flex-col justify-end">
+             <div className="flex items-center justify-between">
+                <div>
+                   <div className="w-8 h-8 rounded-full bg-truffl-green/20 backdrop-blur-md flex items-center justify-center text-truffl-green mb-2 border border-truffl-green/30">
+                      <span className="text-xs font-bold">79</span>
+                   </div>
+                   <p className="text-white text-xs font-medium">CO2 Normal</p>
+                </div>
+             </div>
+             <div className="mt-2 flex items-center justify-between">
+                <span className="text-white font-bold text-sm">All Apartments</span>
+             </div>
+          </div>
+        </div>
+      </div>
+    </aside>
   );
 };

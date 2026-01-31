@@ -1,418 +1,277 @@
 import React from 'react';
 import { 
-  ChevronDown, 
-  ChevronUp, 
-  Play, 
-  Pause, 
-  Circle, 
-  CheckCircle2, 
-  ArrowUpRight,
-  Monitor,
+  Zap, 
+  Info,
   MoreVertical,
-  Timer,
-  Users,
-  Package
+  ChevronDown
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  BarChart, 
-  Bar, 
+  AreaChart, 
+  Area, 
   XAxis, 
-  ResponsiveContainer, 
-  Cell 
+  YAxis, 
+  CartesianGrid, 
+  Tooltip, 
+  ResponsiveContainer 
 } from 'recharts';
 import { cn } from '../utils/cn';
 
-const progressData = [
-  { day: 'S', value: 10, active: false },
-  { day: 'M', value: 25, active: false },
-  { day: 'T', value: 20, active: false },
-  { day: 'W', value: 15, active: false },
-  { day: 'T', value: 35, active: false },
-  { day: 'F', value: 30, active: true },
-  { day: 'S', value: 10, active: false },
+// Data
+const chartData = [
+  { time: '1', indoor: 30, outdoor: 45 },
+  { time: '2', indoor: 45, outdoor: 55 },
+  { time: '3', indoor: 45, outdoor: 80 },
+  { time: '4', indoor: 35, outdoor: 70 },
+  { time: '5', indoor: 35, outdoor: 60 },
+  { time: '6', indoor: 50, outdoor: 90 },
+  { time: '7', indoor: 65, outdoor: 100 },
+  { time: '8', indoor: 65, outdoor: 95 },
+  { time: '9', indoor: 55, outdoor: 80 },
+  { time: '10', indoor: 40, outdoor: 70 },
+  { time: '11', indoor: 35, outdoor: 60 },
+  { time: '12', indoor: 30, outdoor: 50 },
+  { time: '13', indoor: 30, outdoor: 45 },
+  { time: '14', indoor: 35, outdoor: 55 },
+  { time: '15', indoor: 45, outdoor: 70 },
+  { time: '16', indoor: 60, outdoor: 85 },
+  { time: '17', indoor: 50, outdoor: 75 },
+  { time: '18', indoor: 35, outdoor: 60 },
+  { time: '19', indoor: 25, outdoor: 40 },
+  { time: '20', indoor: 30, outdoor: 50 },
+  { time: '21', indoor: 40, outdoor: 65 },
+  { time: '22', indoor: 45, outdoor: 70 },
+  { time: '23', indoor: 50, outdoor: 75 },
+  { time: '24', indoor: 45, outdoor: 70 },
+  { time: '25', indoor: 65, outdoor: 85 },
+  { time: '26', indoor: 65, outdoor: 80 },
+  { time: '27', indoor: 60, outdoor: 75 },
 ];
 
-const schedule = [
-  { time: '8:00 am', event: null },
-  { time: '9:00 am', event: { title: 'Weekly Team Sync', desc: 'Discuss progress on projects', avatars: ['A', 'B', 'C'] } },
-  { time: '10:00 am', event: null },
-  { time: '11:00 am', event: { title: 'Onboarding Session', desc: 'Introduction for new hires', avatars: ['D', 'E'] } },
+const rooms = [
+  { id: 1, name: 'Room 1', devices: 16, pm: 149, pmStatus: 'Unhealthy', co2: 79, co2Status: 'Average', pmColor: 'text-rose-500', co2Color: 'text-yellow-500' },
+  { id: 2, name: 'Room 2', devices: 16, pm: 149, pmStatus: 'Moderate', co2: 79, co2Status: 'High', pmColor: 'text-yellow-500', co2Color: 'text-rose-500' },
+  { id: 3, name: 'Room 3', devices: 16, pm: 149, pmStatus: 'Good', co2: 79, co2Status: 'High', pmColor: 'text-truffl-accent', co2Color: 'text-rose-500' },
+  { id: 4, name: 'Room 4', devices: 16, pm: 149, pmStatus: 'USG*', co2: 79, co2Status: 'Normal', pmColor: 'text-orange-500', co2Color: 'text-truffl-accent' },
+  { id: 5, name: 'Room 5', devices: 16, pm: 149, pmStatus: 'Hazardous', co2: 79, co2Status: 'Normal', pmColor: 'text-rose-600', co2Color: 'text-truffl-accent' },
+  { id: 6, name: 'Room 6', devices: 16, pm: 149, pmStatus: 'Very Unhealthy', co2: 79, co2Status: 'Average', pmColor: 'text-purple-500', co2Color: 'text-yellow-500' },
 ];
 
-const onboardingTasks = [
-  { id: 1, title: 'Interview', time: 'Sep 13, 08:30', status: 'completed' },
-  { id: 2, title: 'Team Meeting', time: 'Sep 13, 10:30', status: 'completed' },
-  { id: 3, title: 'Project Update', time: 'Sep 13, 13:00', status: 'pending' },
-  { id: 4, title: 'Discuss Q3 Goals', time: 'Sep 13, 14:45', status: 'pending' },
-  { id: 5, title: 'HR Policy Review', time: 'Sep 13, 16:30', status: 'pending' },
-];
+// Components
+const CircularProgress = ({ value, color, size = 40, strokeWidth = 3 }: any) => {
+  const radius = (size - strokeWidth) / 2;
+  const circumference = radius * 2 * Math.PI;
+  const offset = circumference - (value / 100) * circumference; // Just simplified percentage
 
-const StatBar = ({ label, value, color }: { label: string, value: string, color: string }) => (
-  <div className="flex-1 space-y-2">
-    <div className="flex justify-between text-xs font-medium text-surface-500">
-      <span>{label}</span>
-      <span>{value}</span>
+  // Map color prop to specific hex or class is harder inline, assuming color is a hex or tailwind class text-color used in parent
+  // We'll use currentColor
+  
+  return (
+    <div className={cn("relative flex items-center justify-center", color)} style={{ width: size, height: size }}>
+      <svg className="w-full h-full transform -rotate-90">
+        <circle 
+          cx={size/2} cy={size/2} r={radius} 
+          stroke="currentColor" strokeWidth={strokeWidth} fill="transparent" 
+          className="opacity-20"
+        />
+        <circle 
+          cx={size/2} cy={size/2} r={radius} 
+          stroke="currentColor" strokeWidth={strokeWidth} fill="transparent"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+          strokeLinecap="round"
+        />
+      </svg>
+      <span className="absolute text-[10px] font-bold text-white">{value}</span>
     </div>
-    <div className="h-6 w-full bg-surface-100 rounded-full overflow-hidden p-1">
-      <div 
-        className={cn("h-full rounded-full transition-all duration-1000", color)} 
-        style={{ width: value }}
-      ></div>
-    </div>
-  </div>
-);
-
-const AccordionItem = ({ title, content, icon: Icon, isOpen, onClick }: any) => (
-  <div className="border-b border-surface-100/50 last:border-none">
-    <button 
-      onClick={onClick}
-      className="w-full py-4 flex items-center justify-between text-sm font-semibold text-surface-900 hover:text-primary-600 transition-colors"
-    >
-      <div className="flex items-center gap-3">
-        {Icon && <Icon size={18} className="text-surface-400" />}
-        <span>{title}</span>
-      </div>
-      {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-    </button>
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: 'auto', opacity: 1 }}
-          exit={{ height: 0, opacity: 0 }}
-          className="overflow-hidden pb-4"
-        >
-          {content}
-        </motion.div>
-      )}
-    </AnimatePresence>
-  </div>
-);
+  );
+};
 
 export const DashboardPage = () => {
-  const [openAccordion, setOpenAccordion] = React.useState<string | null>('devices');
-  const [isTimerRunning, setIsTimerRunning] = React.useState(false);
-
   return (
-    <div className="space-y-12">
-      {/* Header Stats */}
-      <div className="flex flex-col gap-10">
-        <h1 className="text-5xl font-bold text-surface-900 dark:text-surface-50 tracking-tight">Welcome in, Paul</h1>
-        
-        <div className="flex flex-wrap items-end gap-12">
-          <div className="flex-1 min-w-[300px] flex gap-4">
-            <StatBar label="Interviews" value="15%" color="bg-surface-900 dark:bg-surface-50 opacity-90" />
-            <StatBar label="Hired" value="15%" color="bg-[#fcc244]" />
-            <div className="flex-1 space-y-2">
-              <div className="flex justify-between text-xs font-medium text-surface-500">
-                <span>Project time</span>
-                <span>60%</span>
-              </div>
-              <div className="h-6 w-full bg-surface-100 rounded-full border border-surface-200 overflow-hidden relative">
-                <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,transparent,transparent_8px,rgba(255,255,255,1)_8px,rgba(255,255,255,1)_16px)] opacity-40"></div>
-                <div className="h-full bg-white relative z-10" style={{ width: '60%' }}></div>
-              </div>
-            </div>
-            <StatBar label="Output" value="10%" color="bg-[#ebebeb] border border-surface-200" />
-          </div>
+    <div className="space-y-6">
+      {/* Page Title */}
+      <h1 className="text-2xl font-normal text-white mb-6">Floor Overview</h1>
 
-          <div className="flex items-center gap-12 pb-1">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-surface-100 flex items-center justify-center text-surface-400 border border-surface-200">
-                <Users size={24} />
-              </div>
-              <div>
-                <span className="text-4xl font-bold text-surface-900">78</span>
-                <p className="text-xs font-medium text-surface-400">Employe</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-surface-100 flex items-center justify-center text-surface-400 border border-surface-200">
-                <CheckCircle2 size={24} />
-              </div>
-              <div>
-                <span className="text-4xl font-bold text-surface-900">56</span>
-                <p className="text-xs font-medium text-surface-400">Hirings</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#ebebeb] flex items-center justify-center text-surface-400 border border-surface-200">
-                <Package size={24} />
-              </div>
-              <div>
-                <span className="text-4xl font-bold text-surface-900">203</span>
-                <p className="text-xs font-medium text-surface-400">Projects</p>
-              </div>
-            </div>
+      {/* Top Stats */}
+      <div className="grid grid-cols-12 gap-6">
+        
+        {/* Current PM2.5 */}
+        <div className="col-span-12 md:col-span-3 bg-truffl-card rounded-[2rem] overflow-hidden flex flex-col">
+          <div className="p-5 flex-1">
+             <div className="flex items-center gap-3 mb-1">
+                <div className="p-1.5 rounded-lg border border-white/20">
+                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-truffl-green">
+                      <circle cx="12" cy="12" r="3" />
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                   </svg>
+                </div>
+                <div className="flex flex-col">
+                   <span className="text-xs font-medium text-truffl-text-dim">Current</span>
+                   <span className="text-xs font-medium text-truffl-text-dim">PM2.5 Level</span>
+                </div>
+             </div>
+          </div>
+          <div className="bg-truffl-accent p-5 flex items-center justify-between">
+             <div className="flex items-baseline gap-2 text-truffl-bg">
+                <span className="text-5xl font-bold">12</span>
+                <div className="flex flex-col leading-none">
+                   <span className="text-sm font-bold">Indoor</span>
+                   <span className="text-[10px] opacity-70">μg/m³</span>
+                </div>
+             </div>
           </div>
         </div>
-      </div>
 
-      <div className="grid grid-cols-12 gap-8">
-        {/* Left Side: Accordion & Schedule */}
-        <div className="col-span-12 lg:col-span-8 flex flex-col gap-8">
-          <div className="grid grid-cols-12 gap-8">
-            {/* Sidebar-ish Accordion Section */}
-            <div className="col-span-12 md:col-span-4 space-y-4">
-              <div className="aspect-[4/5] rounded-[2.5rem] overflow-hidden relative shadow-2xl group">
-                <img 
-                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&h=800&auto=format&fit=crop" 
-                  alt="Clara Dalton"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end">
-                   <h3 className="text-xl font-bold text-white">Clara Dalton</h3>
-                   <p className="text-xs text-white/70 font-medium">UX/UI Architect</p>
-                   <div className="mt-4 flex items-center justify-between">
-                      <div className="px-3 py-1.5 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold text-white border border-white/20">
-                         $2,200
-                      </div>
+        {/* Today's Average */}
+        <div className="col-span-12 md:col-span-4 bg-truffl-card rounded-[2rem] overflow-hidden flex flex-col">
+          <div className="p-5 flex-1">
+             <div className="flex items-center gap-3 mb-1">
+                <div className="p-1.5 rounded-lg border border-white/20">
+                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-truffl-green">
+                      <circle cx="12" cy="12" r="3" />
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                   </svg>
+                </div>
+                <div className="flex flex-col">
+                   <span className="text-xs font-medium text-truffl-text-dim">Today's Average</span>
+                   <span className="text-xs font-medium text-truffl-text-dim">PM2.5 Levels</span>
+                </div>
+                <div className="ml-auto text-[10px] text-truffl-text-dim text-right">
+                  UP TO<br/>11:00 AM
+                </div>
+             </div>
+          </div>
+          <div className="flex">
+             <div className="bg-truffl-accent p-5 flex-1 flex items-center justify-center">
+                <div className="flex items-baseline gap-2 text-truffl-bg">
+                   <span className="text-5xl font-bold">12</span>
+                   <div className="flex flex-col leading-none">
+                      <span className="text-sm font-bold">Indoor</span>
+                      <span className="text-[10px] opacity-70">μg/m³</span>
                    </div>
                 </div>
-              </div>
-
-              <div className="bg-white/50 backdrop-blur-sm rounded-[2rem] p-6 border border-white/20">
-                <AccordionItem 
-                  title="Pension contributions" 
-                  isOpen={openAccordion === 'pension'} 
-                  onClick={() => setOpenAccordion('pension')}
-                />
-                <AccordionItem 
-                  title="Devices" 
-                  isOpen={openAccordion === 'devices'} 
-                  onClick={() => setOpenAccordion('devices')}
-                  content={
-                    <div className="flex items-center gap-3 p-3 bg-white rounded-2xl border border-surface-100 shadow-sm relative">
-                       <div className="w-10 h-10 rounded-xl bg-black flex items-center justify-center">
-                          <Monitor size={20} className="text-white" />
-                       </div>
-                       <div className="flex-1">
-                          <p className="text-xs font-bold text-surface-900">MacBook Air</p>
-                          <p className="text-[10px] text-surface-400">Version M2</p>
-                       </div>
-                       <MoreVertical size={16} className="text-surface-400" />
-                    </div>
-                  }
-                />
-                <AccordionItem 
-                  title="Compensation Summary" 
-                  isOpen={openAccordion === 'compensation'} 
-                  onClick={() => setOpenAccordion('compensation')}
-                />
-                <AccordionItem 
-                  title="Employee Benefits" 
-                  isOpen={openAccordion === 'benefits'} 
-                  onClick={() => setOpenAccordion('benefits')}
-                />
-              </div>
-            </div>
-
-            {/* Middle Section: Progress, Activity, Schedule */}
-            <div className="col-span-12 md:col-span-8 space-y-8">
-              <div className="grid grid-cols-2 gap-8">
-                <div className="bg-white p-8 rounded-[3rem] border border-surface-100 shadow-sm relative overflow-hidden group">
-                  <div className="flex justify-between items-start mb-6">
-                    <div>
-                      <h4 className="text-lg font-bold text-surface-900">Progress</h4>
-                      <div className="flex items-baseline gap-2 mt-1">
-                        <span className="text-3xl font-bold text-surface-900">6.1 h</span>
-                        <span className="text-xs font-medium text-surface-500">Work Time this week</span>
-                      </div>
-                    </div>
-                    <button className="p-2 rounded-full border border-surface-100 hover:bg-surface-50 transition-all">
-                      <ArrowUpRight size={18} className="text-surface-900" />
-                    </button>
-                  </div>
-                  
-                  <div className="h-32 w-full mt-4">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={progressData}>
-                        <Bar 
-                          dataKey="value" 
-                          radius={[10, 10, 10, 10]}
-                          barSize={12}
-                        >
-                          {progressData.map((entry, index) => (
-                            <Cell 
-                              key={`cell-${index}`} 
-                              fill={entry.active ? '#fcc244' : '#1d1d1d'} 
-                            />
-                          ))}
-                        </Bar>
-                        <XAxis 
-                          dataKey="day" 
-                          axisLine={false} 
-                          tickLine={false} 
-                          tick={{ fill: '#a3a3a3', fontSize: 10, fontWeight: 600 }} 
-                          dy={10}
-                        />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
-                  {/* Floating badge like in image */}
-                  <div className="absolute top-[40%] right-8 px-3 py-1.5 bg-[#fcc244] rounded-full text-[10px] font-bold shadow-lg shadow-yellow-500/20 translate-y-[-50%]">
-                    5h 23m
-                  </div>
+             </div>
+             <div className="bg-purple-900/50 p-5 flex-1 flex items-center justify-center border-l border-white/5">
+                <div className="flex items-baseline gap-2 text-white">
+                   <span className="text-4xl font-bold">244</span>
+                   <div className="flex flex-col leading-none">
+                      <span className="text-xs font-bold text-truffl-text-dim">Outdoor</span>
+                      <span className="text-[10px] text-truffl-text-dim opacity-70">μg/m³</span>
+                   </div>
                 </div>
-
-                <div className="bg-white p-8 rounded-[3rem] border border-surface-100 shadow-sm relative text-center">
-                  <div className="flex justify-between items-center mb-6">
-                    <h4 className="text-lg font-bold text-surface-900">Time tracker</h4>
-                    <button className="p-2 rounded-full border border-surface-100 hover:bg-surface-50 transition-all">
-                      <ArrowUpRight size={18} className="text-surface-900" />
-                    </button>
-                  </div>
-                  
-                  <div className="relative w-32 h-32 mx-auto mb-6">
-                    <svg className="w-full h-full transform -rotate-90">
-                      <circle cx="64" cy="64" r="58" stroke="#f4f4f4" strokeWidth="8" fill="transparent" />
-                      <circle 
-                        cx="64" cy="64" r="58" stroke="#fcc244" strokeWidth="8" fill="transparent" 
-                        strokeDasharray="364.4" 
-                        strokeDashoffset="100" 
-                        strokeLinecap="round"
-                        className="transition-all duration-1000"
-                      />
-                    </svg>
-                    <div className="absolute inset-0 flex flex-col items-center justify-center">
-                      <span className="text-2xl font-bold text-surface-900">02:35</span>
-                      <span className="text-[10px] font-medium text-surface-400 uppercase tracking-widest mt-1">Work Time</span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-center gap-4">
-                    <button 
-                      onClick={() => setIsTimerRunning(!isTimerRunning)}
-                      className="w-10 h-10 rounded-full border border-surface-200 flex items-center justify-center text-surface-900 hover:bg-surface-100 transition-all"
-                    >
-                      {isTimerRunning ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" className="ml-0.5" />}
-                    </button>
-                    <button className="w-10 h-10 rounded-full bg-surface-900 flex items-center justify-center text-white shadow-lg shadow-black/20">
-                      <Timer size={18} />
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Schedule View */}
-              <div className="bg-white p-8 rounded-[3rem] border border-surface-100 shadow-sm">
-                <div className="flex items-center justify-between mb-8">
-                  <div className="text-xs font-bold text-surface-400">August</div>
-                  <div className="text-lg font-bold text-surface-900">September 2024</div>
-                  <div className="text-xs font-bold text-surface-400">October</div>
-                </div>
-
-                <div className="flex justify-between mb-10 px-4">
-                  {[
-                    { day: 'Mon', num: '22' },
-                    { day: 'Tue', num: '23' },
-                    { day: 'Wed', num: '24' },
-                    { day: 'Thu', num: '25' },
-                    { day: 'Fri', num: '26' },
-                    { day: 'Sat', num: '27' },
-                  ].map((d) => (
-                    <div key={d.num} className="flex flex-col items-center gap-1 group cursor-pointer">
-                      <span className="text-[10px] font-bold text-surface-400 uppercase tracking-tighter transition-colors group-hover:text-primary-500">{d.day}</span>
-                      <span className="text-base font-bold text-surface-500 group-hover:text-surface-900">{d.num}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="space-y-6 relative ml-16">
-                  <div className="absolute left-[-16px] top-0 bottom-0 w-[1px] bg-surface-100"></div>
-                  {schedule.map((slot) => (
-                    <div key={slot.time} className="relative flex items-center gap-8">
-                      <div className="absolute left-[-64px] text-[10px] font-bold text-surface-400 uppercase w-12 text-right">
-                        {slot.time}
-                      </div>
-                      <div className="w-full">
-                        {slot.event ? (
-                          <div className={cn(
-                            "p-5 rounded-2xl flex items-center justify-between shadow-sm border border-white/50",
-                            slot.event.title === 'Weekly Team Sync' ? "bg-surface-900 text-white" : "bg-white text-surface-900"
-                          )}>
-                            <div>
-                               <h5 className="text-sm font-bold">{slot.event.title}</h5>
-                               <p className={cn("text-[10px] mt-1", slot.event.title === 'Weekly Team Sync' ? "text-white/60" : "text-surface-400")}>{slot.event.desc}</p>
-                            </div>
-                            <div className="flex -space-x-2">
-                               {slot.event.avatars.map((a) => (
-                                 <div key={a} className="w-7 h-7 rounded-full border-2 border-surface-900 bg-surface-100 flex items-center justify-center text-[10px] font-bold text-surface-400 overflow-hidden">
-                                     <img src={`https://i.pravatar.cc/100?img=${Math.floor(Math.random() * 50)}`} alt="" />
-                                 </div>
-                               ))}
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="h-px w-full bg-surface-100/50"></div>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+             </div>
           </div>
         </div>
 
-        {/* Right Side: Onboarding & Tasks */}
-        <div className="col-span-12 lg:col-span-4 flex flex-col gap-8">
-           <div className="bg-white p-8 rounded-[3.5rem] border border-surface-100 shadow-sm">
-              <div className="flex justify-between items-start mb-10">
-                 <h4 className="text-xl font-bold text-surface-900">Onboarding</h4>
-                 <span className="text-3xl font-bold text-surface-900">18%</span>
-              </div>
-              
-              <div className="mb-6 space-y-2">
-                 <div className="flex justify-between text-[10px] font-bold text-surface-400 uppercase tracking-widest px-1">
-                    <span>30%</span>
-                    <span>25%</span>
-                    <span>0%</span>
+        {/* Power Consumption */}
+        <div className="col-span-12 md:col-span-5 bg-truffl-card rounded-[2rem] p-6 flex flex-col justify-between">
+           <div className="flex items-start justify-between">
+              <div className="flex items-center gap-3">
+                 <div className="w-10 h-10 rounded-full bg-truffl-accent text-truffl-bg flex items-center justify-center">
+                    <Zap size={20} fill="currentColor" />
                  </div>
-                 <div className="h-10 w-full flex gap-1 rounded-2xl overflow-hidden p-1.5 bg-surface-50">
-                    <div className="flex-[0.35] bg-[#fcc244] rounded-lg relative overflow-hidden flex items-center px-4">
-                       <span className="text-[10px] font-bold text-surface-900 relative z-10">Task</span>
-                       <div className="absolute inset-y-0 right-0 w-8 bg-white/20 skew-x-[20deg] translate-x-4"></div>
+                 <div className="flex flex-col">
+                    <div className="flex items-center gap-2">
+                       <span className="text-sm font-medium text-white">Power</span>
+                       <Info size={14} className="text-truffl-text-dim" />
                     </div>
-                    <div className="flex-[0.45] bg-surface-900 rounded-lg"></div>
-                    <div className="flex-[0.20] bg-surface-300 rounded-lg"></div>
-                 </div>
-              </div>
-
-              <div className="bg-surface-900 rounded-[2.5rem] mt-8 p-8 text-white">
-                 <div className="flex items-center justify-between mb-8">
-                    <h4 className="text-lg font-bold">Onboarding Task</h4>
-                    <span className="text-3xl font-bold opacity-80">2/8</span>
-                 </div>
-                 
-                 <div className="space-y-6">
-                    {onboardingTasks.map((task) => (
-                      <div key={task.id} className="flex items-center gap-4 group cursor-pointer">
-                         <div className={cn(
-                           "w-10 h-10 rounded-2xl flex items-center justify-center transition-all",
-                           task.status === 'completed' ? "bg-white/10 text-white/40" : "bg-white text-surface-900"
-                         )}>
-                            <Circle size={14} className={cn(task.status === 'completed' && "fill-white/10")} />
-                         </div>
-                         <div className="flex-1">
-                            <h5 className={cn("text-xs font-bold", task.status === 'completed' && "opacity-40")}>{task.title}</h5>
-                            <p className="text-[10px] opacity-40 mt-0.5">{task.time}</p>
-                         </div>
-                         {task.status === 'completed' && (
-                           <div className="w-5 h-5 rounded-full bg-[#fcc244] flex items-center justify-center text-surface-900">
-                              <CheckCircle2 size={12} strokeWidth={3} />
-                           </div>
-                         )}
-                         {task.status === 'pending' && (
-                            <div className="w-5 h-5 rounded-full border border-white/20"></div>
-                         )}
-                      </div>
-                    ))}
+                    <span className="text-sm font-medium text-truffl-text-dim">Consumption</span>
                  </div>
               </div>
            </div>
+           
+           <div className="flex items-end justify-between mt-4">
+              <div className="flex items-baseline gap-2 text-truffl-green">
+                 <span className="text-5xl font-medium">151.27</span>
+                 <span className="text-lg font-medium text-truffl-text-dim">kWh</span>
+              </div>
+              <button className="px-4 py-2 border border-white/20 rounded-full text-xs font-medium text-white hover:bg-white/5 transition-colors">
+                 Details
+              </button>
+           </div>
         </div>
+      </div>
+
+      {/* Main Chart */}
+      <div className="bg-[#4d6b5e] rounded-[2rem] p-6 h-[320px] relative overflow-hidden">
+         {/* Background pattern mask or gradient could go here */}
+         
+         <div className="flex justify-between items-start mb-4 relative z-10">
+            <h3 className="text-lg font-medium text-truffl-bg">Outdoor vs Indoor PM 2.5</h3>
+            <div className="flex items-center gap-6">
+               <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 rounded-full bg-truffl-bg"></div>
+                  <span className="text-xs font-bold text-truffl-bg/70">Indoor PM 2.5</span>
+               </div>
+               <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 rounded-full bg-truffl-bg/30"></div>
+                  <span className="text-xs font-bold text-truffl-bg/70">Outdoor PM 2.5</span>
+               </div>
+               
+               <button className="flex items-center gap-2 px-3 py-1.5 bg-black rounded-full text-white text-xs font-medium border border-white/10">
+                  <span>Monthly</span>
+                  <ChevronDown size={14} />
+               </button>
+            </div>
+         </div>
+
+         <div className="h-[240px] w-full relative z-10">
+            <ResponsiveContainer width="100%" height="100%">
+               <AreaChart data={chartData} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
+                  <defs>
+                     <linearGradient id="colorIndoor" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#1e1e1e" stopOpacity={0.8}/>
+                        <stop offset="95%" stopColor="#1e1e1e" stopOpacity={0}/>
+                     </linearGradient>
+                     <linearGradient id="colorOutdoor" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#82ca9d" stopOpacity={0.8}/>
+                        <stop offset="95%" stopColor="#82ca9d" stopOpacity={0}/>
+                     </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(0,0,0,0.1)" />
+                  <XAxis dataKey="time" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#000' }} dy={10} />
+                  <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#000' }} />
+                  <Tooltip 
+                     contentStyle={{ backgroundColor: '#000', borderRadius: '8px', border: 'none', color: '#fff' }}
+                     itemStyle={{ color: '#fff' }}
+                  />
+                  <Area type="monotone" dataKey="outdoor" stroke="rgba(0,0,0,0.5)" strokeWidth={2} fill="transparent" />
+                  <Area type="monotone" dataKey="indoor" stroke="#000" strokeWidth={2} fill="transparent" />
+               </AreaChart>
+            </ResponsiveContainer>
+         </div>
+      </div>
+
+      {/* Room Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+         {rooms.map((room) => (
+            <div key={room.id} className="bg-truffl-card rounded-[2rem] p-6 flex items-center justify-between group hover:bg-white/5 transition-colors cursor-pointer">
+               <div>
+                  <h4 className="text-lg font-medium text-white mb-1">{room.name}</h4>
+                  <p className="text-xs text-truffl-text-dim mb-4">{room.devices} devices</p>
+               </div>
+
+               <div className="flex items-center gap-6">
+                  {/* Indoor PM 2.5 */}
+                  <div className="flex items-center gap-3">
+                     <CircularProgress value={75} color={room.pmColor} size={48} />
+                     <div>
+                        <p className="text-[10px] text-truffl-text-dim">Indoor PM 2.5</p>
+                        <p className={cn("text-xs font-bold", room.pmColor.replace('text-', 'text-'))}>{room.pmStatus}</p>
+                     </div>
+                  </div>
+
+                   {/* CO2 */}
+                   <div className="flex items-center gap-3">
+                     <CircularProgress value={40} color={room.co2Color} size={48} />
+                     <div>
+                        <p className="text-[10px] text-truffl-text-dim">CO2</p>
+                        <p className={cn("text-xs font-bold", room.co2Color.replace('text-', 'text-'))}>{room.co2Status}</p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         ))}
       </div>
     </div>
   );
