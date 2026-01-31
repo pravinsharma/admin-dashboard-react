@@ -23,8 +23,8 @@ export const SettingsPage = () => {
                      className="w-full h-full object-cover"
                   />
                </div>
-               <h3 className="text-xl font-bold text-surface-900 dark:text-white">Lora Piterson</h3>
-               <p className="text-sm font-medium text-surface-500 dark:text-surface-400 mb-6">lora@crextio.com</p>
+               <h3 className="text-xl font-bold text-surface-900 dark:text-white">Clara Dalton</h3>
+               <p className="text-sm font-medium text-surface-500 dark:text-surface-400 mb-6">clara@ixtio.com</p>
                
                <button className="w-full py-3 bg-brand-yellow text-surface-900 rounded-2xl text-sm font-bold shadow-lg shadow-brand-yellow/20 hover:scale-[1.02] transition-transform">
                   Edit Profile

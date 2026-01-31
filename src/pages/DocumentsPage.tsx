@@ -1,4 +1,4 @@
-import { Search, Filter, MoreHorizontal, Monitor, Smartphone, Laptop, Plus, Wifi } from 'lucide-react';
+import { Search, Filter, Monitor, Smartphone, Laptop, Plus, Wifi } from 'lucide-react';
 import { cn } from '../utils/cn';
 
 const devices = [

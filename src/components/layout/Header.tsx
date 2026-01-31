@@ -18,7 +18,7 @@ export const Header = () => {
     <header className="h-24 px-10 flex items-center justify-between border-b border-surface-100/50 dark:border-white/5 transition-colors duration-300">
       <div className="flex items-center gap-12">
         <div className="text-2xl font-bold text-surface-900 dark:text-white tracking-tight">
-          Crextio
+          Ixtio
         </div>
         
         <nav className="hidden xl:flex items-center gap-2">

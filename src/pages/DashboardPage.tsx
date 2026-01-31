@@ -98,11 +98,11 @@ export const DashboardPage = () => {
     <div className="space-y-12">
       {/* Header Stats */}
       <div className="flex flex-col gap-10">
-        <h1 className="text-5xl font-bold text-surface-900 tracking-tight">Welcome in, Nixtio</h1>
+        <h1 className="text-5xl font-bold text-surface-900 dark:text-surface-50 tracking-tight">Welcome in, Paul</h1>
         
         <div className="flex flex-wrap items-end gap-12">
           <div className="flex-1 min-w-[300px] flex gap-4">
-            <StatBar label="Interviews" value="15%" color="bg-[#1d1d1d] opacity-90" />
+            <StatBar label="Interviews" value="15%" color="bg-surface-900 dark:bg-surface-50 opacity-90" />
             <StatBar label="Hired" value="15%" color="bg-[#fcc244]" />
             <div className="flex-1 space-y-2">
               <div className="flex justify-between text-xs font-medium text-surface-500">
@@ -158,15 +158,15 @@ export const DashboardPage = () => {
               <div className="aspect-[4/5] rounded-[2.5rem] overflow-hidden relative shadow-2xl group">
                 <img 
                   src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&h=800&auto=format&fit=crop" 
-                  alt="Lora Piterson"
+                  alt="Clara Dalton"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end">
-                   <h3 className="text-xl font-bold text-white">Lora Piterson</h3>
-                   <p className="text-xs text-white/70 font-medium">UX/UI Designer</p>
+                   <h3 className="text-xl font-bold text-white">Clara Dalton</h3>
+                   <p className="text-xs text-white/70 font-medium">UX/UI Architect</p>
                    <div className="mt-4 flex items-center justify-between">
                       <div className="px-3 py-1.5 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold text-white border border-white/20">
-                         $1,200
+                         $2,200
                       </div>
                    </div>
                 </div>
@@ -189,7 +189,7 @@ export const DashboardPage = () => {
                        </div>
                        <div className="flex-1">
                           <p className="text-xs font-bold text-surface-900">MacBook Air</p>
-                          <p className="text-[10px] text-surface-400">Version M1</p>
+                          <p className="text-[10px] text-surface-400">Version M2</p>
                        </div>
                        <MoreVertical size={16} className="text-surface-400" />
                     </div>
