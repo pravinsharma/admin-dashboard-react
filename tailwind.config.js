@@ -40,13 +40,14 @@ export default {
           900: '#1d1d1d', // Primary text dark
           950: '#0a0a0a',
         },
-        truffl: {
-          bg: '#0a0a0a',
-          card: '#1e1e1e',
-          green: '#82ca9d',
-          accent: '#a3e635',
-          text: '#e5e5e5',
-          textDim: '#a3a3a3',
+        pro: {
+          orange: '#F26522',
+          green: '#1E4620',
+          greenDark: '#0F2E1B',
+          bg: '#E5E7EB',
+          card: '#FFFFFF',
+          text: '#374151',
+          textLight: '#9CA3AF',
         },
       },
       fontFamily: {

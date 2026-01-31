@@ -1,15 +1,13 @@
 import { Outlet } from 'react-router-dom';
-import { Header } from './Header';
 import { Sidebar } from './Sidebar';
 
 export const DashboardLayout = () => {
   return (
-    <div className="flex min-h-screen bg-truffl-bg text-truffl-text font-sans">
+    <div className="flex min-h-screen bg-[#AAB7B0] font-sans"> {/* Greenish background match */}
       <Sidebar />
-      <div className="flex-1 flex flex-col min-w-0">
-        <Header />
-        <main className="flex-1 overflow-y-auto p-8 pt-2">
-          <Outlet />
+      <div className="flex-1 p-6 h-screen overflow-hidden">
+        <main className="h-full w-full bg-[#FAFAF9] rounded-[2rem] shadow-2xl overflow-hidden flex flex-col relative">
+           <Outlet />
         </main>
       </div>
     </div>

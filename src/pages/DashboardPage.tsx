@@ -1,8 +1,5 @@
-import React from 'react';
-import { 
-  Zap, 
+import {  Zap, 
   Info,
-  MoreVertical,
   ChevronDown
 } from 'lucide-react';
 import { 
